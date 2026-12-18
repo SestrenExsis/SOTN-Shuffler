@@ -3,19 +3,18 @@
   "description": "A tool for generating patch files for Castlevania: Symphony of the Night (SOTN); meant for use with bin-patcher",
   "version": "1.0.0",
   "license": "MIT",
-  "type": "module",
   "author": "Sestren",
   "browser": "dist/sotn-shuffler.js",
   "main": "index.js",
   "bin": "bin.js",
   "scripts": {
-    "test": "node --test tests/*.test.js",
+    "test": "node --test shuffler/tests/*.test.js",
     "build": "node bundle.js",
     "setup": "./setup.sh",
     "patch": "./patch.sh"
   },
   "dependencies": {
-    "@sestren/bin-patcher": "1.0.0",
+    "@sestren/bin-patcher": "1.0.2",
     "seedrandom": "3.0.5",
     "yargs": "18.0.0"
   },
