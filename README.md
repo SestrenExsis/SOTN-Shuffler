@@ -26,7 +26,7 @@ Most of the knowledge present in this project is only possible due to the immens
   - [Bismurphy](https://github.com/bismurphy)
   - [Sozud](https://github.com/sozud)
   - [Sonic Dreamcaster](https://github.com/sonicdcer)
-- Contributors and maintainers of the [SOTN-Randomizer](https://github.com/3snowp7im/SotN-Randomizer) project, including:
+- Contributors and maintainers of the [SOTN-Randomizer](https://github.com/sotnrando/sotnrando) project, including:
   - [3snowp7im](https://github.com/3snowp7im) (Wild Mouse)
   - [eldri7ch](https://github.com/eldri7ch2)
   - [Crazy4Blades](https://github.com/crazy4blades)
