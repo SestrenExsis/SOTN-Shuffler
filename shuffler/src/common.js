@@ -15753,7 +15753,7 @@
                 .forEach((requirementInfo) => {
                     const command = {
                         commandName: commandName,
-                        outcome: JSON.parse(JSON.stringify(commandInfo.outcome)),
+                        outcome: structuredClone(commandInfo.outcome),
                         requirement: {},
                     }
                     Object.entries(requirementInfo)
