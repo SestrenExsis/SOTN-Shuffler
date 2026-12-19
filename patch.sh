@@ -26,8 +26,7 @@ node shuffler/main make \
   --patcher.list=simplifyGearPuzzle \
   --patcher.list=useCustomColorsOnTheMap \
   --patcher.on \
-  --rewardShuffler.method=chained \
   --rewardShuffler.on \
   --roomShuffler.on \
-  --seed=PettyTiger63754 \
+  --seed=SillyWarp648 \
   --stageShuffler.on

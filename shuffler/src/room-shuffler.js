@@ -9269,7 +9269,7 @@
         let result
         while (!validInd) {
             validInd = true
-            const nodeGroups = JSON.parse(JSON.stringify(Object.values(startingNodeGroups)))
+            const nodeGroups = structuredClone(Object.values(startingNodeGroups))
             const groupIndexes = Array.from(Array(nodeGroups.length).keys())
             common.shuffleArray(rng, groupIndexes)
             let groupIndex = groupIndexes.pop()
@@ -9600,7 +9600,7 @@
                 NODE_GROUPS[stageName][nodeGroupName].edges[edgeIndex].collision = collisionValue
             })
         }
-        const stageNodeGroups = JSON.parse(JSON.stringify(Object.values(NODE_GROUPS[stageName]).sort()))
+        const stageNodeGroups = structuredClone(Object.values(NODE_GROUPS[stageName]).sort())
         stageNodeGroups
         .forEach((stageNodeGroup) => {
             stageNodeGroup.edges = Object.values(stageNodeGroup.edges).sort()
