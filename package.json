@@ -9,7 +9,6 @@
   "bin": "bin.js",
   "scripts": {
     "test": "node --test shuffler/tests/*.test.js",
-    "build": "node bundle.js",
     "setup": "./setup.sh",
     "patch": "./patch.sh"
   },
@@ -17,9 +16,6 @@
     "@sestren/bin-patcher": "1.0.2",
     "seedrandom": "3.0.5",
     "yargs": "18.0.0"
-  },
-  "devDependencies": {
-    "esbuild": "0.28.2"
   },
   "repository": {
     "type": "git",

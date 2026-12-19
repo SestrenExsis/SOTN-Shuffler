@@ -118,7 +118,6 @@ const argv = yargs(process.argv.slice(2))
             .option('rewardShuffler.method', {
                 describe: 'TODO(sestren): Describe rewardShuffler.method',
                 type: 'string',
-                default: 'chained',
             })
             .option('rewardShuffler.seed', {
                 describe: 'If supplied, this seed is always used for supplying randomness to the reward shuffler',
@@ -247,6 +246,7 @@ const argv = yargs(process.argv.slice(2))
                     shufflerOptions.stageShuffler.seed = argv.stageShuffler.seed
                 }
             }
+            console.log('shufflerOptions:', shufflerOptions)
             // Generate PPF from shuffler options
             const processedOptions = core.processOptions(shufflerOptions, extractionData)
             processedOptions.changes = processedOptions.changes.concat(SotnPatcher.getDefaultChangeDependencies())
