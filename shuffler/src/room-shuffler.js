@@ -14,7 +14,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Shuffle rooms within each stage',
         ],
@@ -9269,7 +9268,7 @@
         let result
         while (!validInd) {
             validInd = true
-            const nodeGroups = structuredClone(Object.values(startingNodeGroups))
+            const nodeGroups = Object.values(startingNodeGroups).toSorted()
             const groupIndexes = Array.from(Array(nodeGroups.length).keys())
             common.shuffleArray(rng, groupIndexes)
             let groupIndex = groupIndexes.pop()
@@ -9600,10 +9599,10 @@
                 NODE_GROUPS[stageName][nodeGroupName].edges[edgeIndex].collision = collisionValue
             })
         }
-        const stageNodeGroups = structuredClone(Object.values(NODE_GROUPS[stageName]).sort())
+        const stageNodeGroups = Object.values(NODE_GROUPS[stageName]).toSorted()
         stageNodeGroups
         .forEach((stageNodeGroup) => {
-            stageNodeGroup.edges = Object.values(stageNodeGroup.edges).sort()
+            stageNodeGroup.edges.sort()
         })
         const rng = seedrandom(seed)
         let attemptCount = 0
@@ -9686,7 +9685,8 @@
             const columnProperty = `stages.${roomInfo.stage}.rooms.${roomInfo.room}.left=`
             roomData[columnProperty] = columnOffset + roomInfo.column
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: roomData,

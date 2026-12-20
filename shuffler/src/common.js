@@ -15603,7 +15603,7 @@
             const prevNode = NODES[prevVisitInfo.stageName][prevVisitInfo.nodeName]
             if (['exit', 'warp'].includes(prevNode.nodeType)) {
                 const prevState = prevVisitInfo.state
-                const currentState = Object.assign({}, prevState)
+                const currentState = structuredClone(prevState)
                 currentState.time = TIME_BUDGET
                 logic[prevState.stage][prevState.room]
                 .filter((command) => {
@@ -15620,7 +15620,7 @@
                     updateStateWithOutcome(currentState, triggerCommand.outcome)
                     return true
                 })
-                const nextState = Object.assign({}, currentState)
+                const nextState = structuredClone(currentState)
                 logic[currentState.stage][currentState.room]
                 .filter((command) => {
                     return (
@@ -15676,8 +15676,8 @@
                 // Process every reward requirement
                 const command = {
                     commandName: locationName,
-                    outcome: Object.assign({}, locationInfo.outcome),
-                    requirement: Object.assign({}, locationRequirementInfo),
+                    outcome: structuredClone(locationInfo.outcome),
+                    requirement: structuredClone(locationRequirementInfo),
                 }
                 command.requirement.section = location.section
                 result.push(command)
@@ -15812,7 +15812,7 @@
         if ('locationRewards' in settings) {
             getLocationRewardCommands(settings)
             .forEach((command) => {
-                const reducedCommand = Object.assign({}, command)
+                const reducedCommand = structuredClone(command)
                 const stageName = reducedCommand.requirement.stage
                 const roomName = reducedCommand.requirement.room
                 delete reducedCommand.requirement.stage
@@ -16127,7 +16127,7 @@
         let result = null
         const map = new Map()
         const subWork = [
-            Object.assign({}, startingState),
+            structuredClone(startingState),
         ]
         // map.set(hashedState(startingState), startingState)
         while (subWork.length > 0) {
@@ -16140,7 +16140,7 @@
             logic[currentState.stage][currentState.room]
             .find((command) => {
                 if (isValidRequirement(currentState, command.requirement)) {
-                    const nextState = Object.assign({}, currentState)
+                    const nextState = structuredClone(currentState)
                     updateStateWithOutcome(nextState, command.outcome)
                     if (nextState.section === 'NONE') {
                         // console.log('currentState:', currentState)
