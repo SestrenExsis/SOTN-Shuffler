@@ -5726,10 +5726,7 @@
         console.log('result.seeds.seedName:', result.seeds.seedName)
         // Modules that modify or depend on logic must be run inside a loop because the solver needs to verify they are solvable
         while (!result.analysis.solver.valid) {
-            // result.analysis.prospectiveChanges.length = 0
-            while (result.analysis.prospectiveChanges.length > 0) {
-                result.analysis.prospectiveChanges.pop()
-            }
+            result.analysis.prospectiveChanges = []
             result.analysis.solver.attempts += 1
             result.analysis.solver.mapChanged = false
             result.analysis.solver.valid = true
