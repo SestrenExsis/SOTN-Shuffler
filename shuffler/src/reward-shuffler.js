@@ -14,7 +14,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Shuffle rewards such as relics and items',
         ],
@@ -1925,7 +1924,7 @@
                     return debug.layers.length >= (minimumLayers[rewardName] ?? 1)
                 })
                 .forEach((rewardName) => {
-                    const prospectiveState = Object.assign({}, startingState)
+                    const prospectiveState = structuredClone(startingState)
                     common.updateStateWithOutcome(prospectiveState, common.LOGIC.rewards[rewardName].outcome)
                     const edges = common.getEdges(logic, prospectiveState)
                     const prospectiveChecks = getReachableChecks(edges, prospectiveState, result.locations, availableChecks)
@@ -2158,7 +2157,8 @@
                 })
             })
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: rewardChanges,

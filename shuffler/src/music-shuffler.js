@@ -19,7 +19,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Shuffle music',
         ],
@@ -852,7 +851,8 @@
                 })
             })
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: songChanges,

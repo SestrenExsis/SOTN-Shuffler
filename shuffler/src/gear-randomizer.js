@@ -14,7 +14,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Randomize starting equipment and certain guaranteed drops',
         ],
@@ -812,7 +811,8 @@
                 })
             })
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: gearChanges,

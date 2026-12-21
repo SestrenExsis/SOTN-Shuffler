@@ -14,7 +14,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Shuffle connections between stages',
         ],
@@ -575,7 +574,8 @@
                 }
             })
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: {

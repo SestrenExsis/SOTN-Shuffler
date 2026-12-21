@@ -14,7 +14,6 @@
         authors: [
             'Sestren',
         ],
-        changes: [],
         description: [
             'Randomize found items strewn about the castle',
         ],
@@ -744,7 +743,8 @@
                 })
             })
         })
-        const result = Object.assign({}, TEMPLATE)
+        const result = structuredClone(TEMPLATE)
+        result.changes = []
         result.changes.push({
             changeType: 'merge',
             merge: itemsChanges,

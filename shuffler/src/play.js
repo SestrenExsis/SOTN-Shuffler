@@ -56,7 +56,7 @@ function processReply(source, currentState, commands, reply) {
                 goal[kv.at(0)] = value
             }
         })
-        const searchState = Object.assign({}, currentState)
+        const searchState = structuredClone(currentState)
         searchState.time = Math.min(searchTime, searchState.time)
         const nextState = common.findGoal(source.logic, searchState, goal, false)
         if (nextState === null) {
@@ -81,7 +81,7 @@ function processReply(source, currentState, commands, reply) {
         Object.assign(currentState, cheats)
     }
     else if (common.isValidRequirement(currentState, commands[reply].requirement)) {
-        const prevState = Object.assign({}, currentState)
+        const prevState = structuredClone(currentState)
         common.updateStateWithOutcome(currentState, commands[reply].outcome)
         Object.entries(currentState)
         .filter(([stateKey, stateValue]) => {
@@ -184,7 +184,7 @@ const argv = yargs(process.argv.slice(2))
                 techniqueSolveBoxPuzzle: true,
                 progressionRewardTracking: true,
             }
-            let currentState = Object.assign({}, startingState)
+            let currentState = structuredClone(startingState)
             argv.replies
             .forEach((reply) => {
                 const commands = getCommands(debugFile, currentState)

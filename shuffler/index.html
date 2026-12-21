@@ -332,6 +332,11 @@
                         break
                 }
             }
+            // NOTE(sestren): The order in which patches are applied is assumed to be arbitrary
+            // NOTE(sestren): For now, patches are sorted alphabetically solely for consistency
+            if ('patcher' in result && 'list' in result.patcher) {
+                result.patcher.list.sort()
+            }
             return result
         }
 
