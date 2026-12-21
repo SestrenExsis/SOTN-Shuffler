@@ -28,5 +28,5 @@ node shuffler/main make \
   --patcher.on \
   --rewardShuffler.on \
   --roomShuffler.on \
-  --seed=SillyWarp648 \
+  --seed=PettyTiger63754 \
   --stageShuffler.on
