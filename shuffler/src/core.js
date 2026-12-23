@@ -6118,8 +6118,11 @@
 
     const exports = {
         VERSION: VERSION,
-        processOptions: processOptions,
+        findGoal: common.findGoal,
         getShortDescription: getShortDescription,
+        isValidRequirement: common.isValidRequirement,
+        processOptions: processOptions,
+        updateStateWithOutcome: common.updateStateWithOutcome,
     }
     if (self) {
         self.sotnShuffler = Object.assign(self.sotnShuffler || {}, {

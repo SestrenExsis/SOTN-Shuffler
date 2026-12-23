@@ -7,12 +7,15 @@
     const COST_PICKUP_ITEM = 1.0
     const COST_PICKUP_RELIC = 3.0
     const COST_QUICKGRAB_RELIC = 2.5
+    const COST_FREE = 0.0
     const COST_UNKNOWN = 2.0
     const DISTANCE_TILE = 16
+    // TODO(sestren): Make short powered mist travel equivalent to a single gravity jump or diagonal gravity jump, instead of a double jump
     // NOTE(sestren): Travelling through vertical screen transitions has to account for the top and bottom "gutters" and a small shift
     const DISTANCE_VERTICAL_SCREEN_TRANSITION = 44
     const DISTANCE_JUMP_FULL = 72
     const DISTANCE_JUMP = 4 * DISTANCE_TILE // Rounded down to account for suboptimal player inputs
+    const DISTANCE_JUMP_FULL_WOLF = 79
     const DISTANCE_SECOND_JUMP = 55
     const DISTANCE_DOUBLE_JUMP = DISTANCE_JUMP + DISTANCE_SECOND_JUMP
     const DISTANCE_DOUBLE_JUMP_PRECISE = DISTANCE_JUMP_FULL + DISTANCE_SECOND_JUMP
@@ -4186,6 +4189,57 @@
             },
         },
         castleEntrance: {
+            forestCutscene: {
+                // NOTE(sestren): This room does not have any purpose in logic, and is only provided to add flavor to the interactive debugger.
+                roomInfo: {
+                    width: 4608,
+                    height: 256,
+                },
+                regions: [
+                    getRegion('glade', 3584, 0, 512, 256),
+                    getRegion('drawbridge', 4096, 0, 512, 256),
+                    getRegion('main', 0, 0, 4608, 256),
+                ],
+                commands: {
+                    exitRight: {
+                        outcome: {
+                            room: 'afterDrawbridge',
+                            positionX: 136,
+                            positionY: 640,
+                        },
+                        requirements: [
+                            getMovement('basic', 'drawbridge', COST_UNKNOWN),
+                        ],
+                    },
+                    fromMainToGlade: {
+                        outcome: {
+                            positionX: 3648,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'main', COST_FREE),
+                        ],
+                    },
+                    fromGladeToDrawbridge: {
+                        outcome: {
+                            positionX: 4128,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'glade', COST_FREE),
+                        ],
+                    },
+                    fromGladeToMain: {
+                        outcome: {
+                            positionX: 128,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'glade', COST_FREE),
+                        ],
+                    },
+                },
+            },
             afterDrawbridge: {
                 roomInfo: {
                     width: 512,
@@ -4530,23 +4584,23 @@
                     height: 512,
                 },
                 regions: [
-                    getRegion('holeInCeiling', 96, 16, 64, 32),
                     getRegion('secretPassage', 0, 352, 16, 64),
-                    getRegion('main', 0, 48, 768, 368),
+                    getRegion('main', 0, 0, 768, 512),
                 ],
                 commands: {
                     exitTop: {
                         outcome: {
                             positionX: 128,
-                            positionY: 0 - 56, // TODO(sestren): Add velocityY
+                            positionY: 0 - 24,
                         },
                         requirements: [
-                            getMovement('batForm', 'holeInCeiling', COST_UNKNOWN),
-                            // getMovement('risingUppercut', 'holeInCeiling', COST_UNKNOWN),
+                            getMovement('batForm', 'main', COST_UNKNOWN),
+                            getMovement('multipleGravityJumps', 'main', COST_UNKNOWN),
                             getMovement('poweredMistLong', 'holeInCeiling', COST_UNKNOWN),
                             getMovement('wolfMistRise', 'holeInCeiling', COST_UNKNOWN),
                         ],
                     },
+                    exitTopWithGravityJump: getUpwardMovement('gravityJump', 'main', COST_UNKNOWN, 128, 208),
                     exitRightUpper: {
                         outcome: {
                             positionX: 768 + 8,
@@ -4629,30 +4683,6 @@
                                     time: COST_UNKNOWN,
                                 },
                             },
-                        ],
-                    },
-                    fromMainToHoleInCeiling: {
-                        // TODO(sestren): Replace this with verticalClimb instead
-                        outcome: {
-                            // NOTE(sestren): This position is wrong
-                            positionX: 112,
-                            positionY: 176,
-                            // section: holeInCeiling,
-                        },
-                        requirements: [
-                            getMovement('batForm', 'main', COST_UNKNOWN),
-                            getMovement('poweredMistLong', 'main', COST_UNKNOWN),
-                            getMovement('wolfMistRiseLong', 'main', COST_UNKNOWN),
-                        ],
-                    },
-                    fromHoleInCeilingToMain: {
-                        outcome: {
-                            positionX: 112,
-                            positionY: 176,
-                            // section: main,
-                        },
-                        requirements: [
-                            getMovement('fall', 'holeInCeiling', COST_UNKNOWN),
                         ],
                     },
                 },
