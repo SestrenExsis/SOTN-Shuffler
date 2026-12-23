@@ -11,80 +11,10 @@ const TYPOS = {
     'You now possess': 'You now prossess',
 }
 
-const CUSTOM_TEXT = [
-// statusSecretWallInMermanRoom
-    {
-        repeat: true,
-        requirements: [
-            {
-                stage: 'castleEntrance',
-                room: 'mermanRoom',
-                section: 'main',
-                statusSecretWallInMermanRoomOpened: false,
-            },
-        ],
-        description: [
-            'In the lower part of the room, a passageway leads to the right, and a small opening is visible leading to the left that is currently blocked by a natural stone wall.',
-        ],
-    },
-    {
-        repeat: false,
-        requirements: [
-            {
-                statusSecretWallInMermanRoomOpened: true,
-            },
-        ],
-        description: [
-            'You hear a grinding sound as the stone wall previously blocking your way is now gone.',
-        ],
-    },
-    {
-        repeat: true,
-        requirements: [
-            {
-                stage: 'castleEntrance',
-                room: 'mermanRoom',
-                section: 'main',
-                statusSecretWallInMermanRoomOpened: true,
-            },
-        ],
-        description: [
-            'In the lower part of the room, more passageways lead to the left and right.',
-        ],
-    },
-    {
-        repeat: true,
-        requirements: [
-            {
-                stage: 'castleEntrance',
-                room: 'mermanRoom',
-                section: 'secretPassage',
-                statusSecretWallInMermanRoomOpened: false,
-            },
-        ],
-        description: [
-            'You are at the edge of a large, cavernous room, with a floor that has been flooded with water.',
-            'To the right, a large stone wall blocks your path.',
-            'A passageway leads left from here.',
-        ],
-    },
-    {
-        repeat: true,
-        requirements: [
-            {
-                stage: 'castleEntrance',
-                room: 'mermanRoom',
-                section: 'secretPassage',
-                statusSecretWallInMermanRoomOpened: true,
-            },
-        ],
-        description: [
-            'Passageways lead to the left and right.',
-        ],
-    },
+const CUSTOM_TEXTS = [
 // itemSpikeBreaker
     {
-        repeat: false,
+        displayType: 'ONCE',
         requirements: [
             {
                 itemSpikeBreaker: {
@@ -92,14 +22,27 @@ const CUSTOM_TEXT = [
                 },
             },
         ],
-        description: [
-            'You now possess the Spike Breaker armor.',
-            'This armor looks sturdy enough it could shatter spikes merely by walking into them.',
+        text: [
+            '    You now possess the Spike Breaker armor. This armor looks sturdy enough it',
+            'could shatter spikes merely by coming into contact with them.',
+        ],
+    },
+// relicHolySymbol
+    {
+        displayType: 'ONCE',
+        requirements: [
+            {
+                relicHolySymbol: true,
+            },
+        ],
+        text: [
+            '    You now possess the Holy Symbol relic. Suddenly, you are no longer afraid of',
+            'water.',
         ],
     },
 // itemInscribedRing
     {
-        repeat: false,
+        displayType: 'ONCE',
         requirements: [
             {
                 itemInscribedRing: {
@@ -113,7 +56,7 @@ const CUSTOM_TEXT = [
         ],
     },
     {
-        repeat: false,
+        displayType: 'ONCE',
         requirements: [
             {
                 itemInscribedRing: {
@@ -123,16 +66,17 @@ const CUSTOM_TEXT = [
         ],
         description: [
             'You now possess another mysterious Ring.',
-            'Reading the messages inscribed on both Rings gives you a clue that you should return to the Clock Room in Marble Gallery.',
+            'Reading the messages inscribed on both Rings gives you a clue that you should',
+            'return to the Clock Room in Marble Gallery.',
         ],
     },
 ]
 
-const ROOM_TEXT = {
+const ROOM_TEXTS = {
     DEFAULT_STAGE: {
         DEFAULT_ROOM: [
             {
-                repeat: true,
+                displayType: 'ALWAYS',
                 requirements: [
                     {},
                 ],
@@ -144,96 +88,9 @@ const ROOM_TEXT = {
         ],
     },
     castleEntrance: {
-        xxx: [
-            {
-                memoId: null,
-                requirements: [
-                    {
-                        section: 'main',
-                    },
-                ],
-                text: [
-                    'XXX',
-                    '    5678901234567890123456789012345678901234567890123456789012345678901234567890',
-                ],
-            },
-        ],
-        forestCutscene: [
-            {
-                memoId: null,
-                requirements: [
-                    {
-                        section: 'main',
-                    },
-                ],
-                text: [
-                    'DARK FOREST',
-                ],
-            },
-            {
-                memoId: 'castleEntrance.forestCutscene.main',
-                requirements: [
-                    {
-                        section: 'main',
-                    },
-                ],
-                text: [
-                    '    You are in a densely-thicketed forest. To the right, a castle looms above',
-                    'the treeline.',
-                ],
-            },
-            {
-                memoId: null,
-                requirements: [
-                    {
-                        section: 'glade',
-                    },
-                ],
-                text: [
-                    'GLADE',
-                ],
-            },
-            {
-                memoId: 'castleEntrance.forestCutscene.glade',
-                requirements: [
-                    {
-                        section: 'glade',
-                    },
-                ],
-                text: [
-                    '    You are at the edge of a clearing in the forest. To the right, the entrance',
-                    'of the castle is plainly visible. To the left, the forest disappears into',
-                    'darkness.',
-                ],
-            },
-            {
-                memoId: null,
-                requirements: [
-                    {
-                        section: 'drawbridge',
-                    },
-                ],
-                text: [
-                    'CASTLE ENTRANCE',
-                ],
-            },
-            {
-                memoId: 'castleEntrance.forestCutscene.drawbridge',
-                requirements: [
-                    {
-                        section: 'drawbridge',
-                    },
-                ],
-                text: [
-                    '    Before you is the drawbridge to the castle. To the right, the interior of',
-                    'the castle is visible beyond the open drawbridge. To the left, the forest',
-                    'disappears into darkness.',
-                ],
-            },
-        ],
         afterDrawbridge: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'beneathTrapdoor',
@@ -244,7 +101,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.afterDrawbridge.beneathTrapdoor',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'beneathTrapdoor',
@@ -256,7 +113,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -267,19 +124,33 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.afterDrawbridge.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
+                        progressionBatTransformation: false,
                     },
                 ],
                 text: [
                     '    You are inside the gatehouse of the castle. A doorway leads right from here.',
-                    'Above you is a parapet.',
+                    'Above you is a parapet, far too high to reach.',
                 ],
             },
             {
-                memoId: null,
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        progressionBatTransformation: true,
+                    },
+                ],
+                text: [
+                    '    You are inside the gatehouse of the castle. A doorway leads right from here.',
+                    'Above you is a parapet. It looks like you can fly up there.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'parapet',
@@ -290,20 +161,45 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.afterDrawbridge.parapet',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'parapet',
                     },
                 ],
                 text: [
-                    '    You are inside a parapet above the gatehouse of the castle.',
+                    '    You are inside a parapet above the gatehouse of the castle. It looks like',
+                    'you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'parapet',
+                        locationPowerOfWolf: false,
+                    },
+                ],
+                text: [
+                    '    There is a mysterious orb here.',
+                ],
+            },
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        section: 'parapet',
+                        locationPowerOfWolf: true,
+                    },
+                ],
+                text: [
+                    '    You shatter the mysterious orb, revealing its contents.',
                 ],
             },
         ],
         dropUnderPortcullis: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'top',
@@ -314,7 +210,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.dropUnderPortcullis.top',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'top',
@@ -327,7 +223,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -338,7 +234,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.dropUnderPortcullis.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -353,7 +249,7 @@ const ROOM_TEXT = {
         ],
         zombieHallway: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -364,7 +260,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.zombieHallway.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -379,7 +275,7 @@ const ROOM_TEXT = {
         ],
         holyMailRoom: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'ledge',
@@ -390,7 +286,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.holyMailRoom.ledge',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'ledge',
@@ -401,7 +297,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -412,7 +308,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.holyMailRoom.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -426,7 +322,7 @@ const ROOM_TEXT = {
         ],
         atticStaircase: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -437,7 +333,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.atticStaircase.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -452,7 +348,7 @@ const ROOM_TEXT = {
         ],
         atticHallway: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -463,7 +359,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.atticHallway.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -477,7 +373,7 @@ const ROOM_TEXT = {
         ],
         atticEntrance: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -488,7 +384,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.atticEntrance.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -503,7 +399,7 @@ const ROOM_TEXT = {
         ],
         mermanRoom: [
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'main',
@@ -514,7 +410,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -529,7 +425,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -543,7 +439,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.statusSecretWallInMermanRoomOpened',
+                displayType: 'ONCE',
                 requirements: [
                     {
                         section: 'main',
@@ -556,7 +452,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.main',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'main',
@@ -568,7 +464,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: null,
+                displayType: 'ALWAYS',
                 requirements: [
                     {
                         section: 'secretPassage',
@@ -579,7 +475,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.secretPassage',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'secretPassage',
@@ -594,7 +490,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.secretPassage',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'secretPassage',
@@ -608,7 +504,7 @@ const ROOM_TEXT = {
                 ],
             },
             {
-                memoId: 'castleEntrance.mermanRoom.secretPassage',
+                displayType: 'OPTIONAL',
                 requirements: [
                     {
                         section: 'secretPassage',
@@ -620,6 +516,242 @@ const ROOM_TEXT = {
                 ],
             },
         ],
+        jewelSwordRoom: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, JEWEL SWORD ROOM',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small room half-submerged in water. A passageway leads to the',
+                    'right.',
+                ],
+            },
+        ],
+        wargHallway: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, WARG HALLWAY',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a long hallway guarded by ferocious Wargs. Doorways lead left and',
+                    'right from here.',
+                ],
+            },
+        ],
+        shortcutToUndergroundCaverns: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SHORTCUT TO UNDERGROUND CAVERNS (LEFT SIDE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToUndergroundCavernsOpened: false,
+                    },
+                ],
+                text: [
+                    '    You are on the left side of a small room. Blocking access to the right half',
+                    'stands a wooden barricade. Beyond the barricade, a red door can be seen, as well',
+                    'as a pressure plate attached to a lever.',
+                    '    A passageway leads to the left.',
+                ],
+            },
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        statusPassageFromCastleEntranceToUndergroundCavernsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You stand on the pressure plate, which lowers the lever it is attached to',
+                    'with the loud sound of gears clanking. As the pressure plate comes to a rest',
+                    'on the floor, you hear a click.',
+                    '    At this, the wooden barricade to your left begins lowering. Grinding can be',
+                    'heard as it sinks into the stonework beneath, eventually disappearing out of',
+                    'view.',
+                    '    With the barricade now out of the way, you proceed to the left.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToUndergroundCavernsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You are on the left side of a small room. A passageway leads to the left. An',
+                    'opening leads to the right, beyond which you can see a red door.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SHORTCUT TO UNDERGROUND CAVERNS (RIGHT SIDE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                        statusPassageFromCastleEntranceToUndergroundCavernsOpened: false,
+                    },
+                ],
+                text: [
+                    '    You are on the right side of a small room that contains a pressure plate',
+                    'attached to a lever. Blocking access to the left half stands a wooden barricade.',
+                    'Beyond it, you can see a passageway leading to the left.',
+                    '    It looks like you can use the lever to lower the barrier and reach the left',
+                    'side.',
+                    '    A red door leads to the right.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                        statusPassageFromCastleEntranceToUndergroundCavernsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You are on the right side of a small room. An opening leads to the left, and',
+                    'a red door leads to the right.',
+                ],
+            },
+        ],
+        // 'meetingRoomWithDeath',
+        // 'stairwellAfterDeath',
+        // 'gargoyleRoom',
+        // 'heartMaxUpRoom',
+        // 'cubeOfZoeRoom',
+        // 'shortcutToWarpRooms',
+        // 'lifeMaxUpRoom',
+        forestCutscene: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'DARK FOREST',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a densely-thicketed forest. To the right, a castle looms above',
+                    'the treeline.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'glade',
+                    },
+                ],
+                text: [
+                    'GLADE',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'glade',
+                    },
+                ],
+                text: [
+                    '    You are at the edge of a clearing in the forest. To the right, the entrance',
+                    'of the castle is plainly visible. To the left, the forest disappears into',
+                    'darkness.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'drawbridge',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'drawbridge',
+                    },
+                ],
+                text: [
+                    '    Before you is the drawbridge to the castle. To the right, the interior of',
+                    'the castle is visible beyond the open drawbridge. To the left, the forest',
+                    'disappears into darkness.',
+                ],
+            },
+        ],
+        // 'loadingRoomToMarbleGallery',
+        // 'loadingRoomToWarpRooms',
+        // 'loadingRoomToAlchemyLaboratory',
+        // 'loadingRoomToUndergroundCaverns',
+        // 'saveRoomA',
+        // 'saveRoomB',
+        // 'saveRoomC',
     },
 }
 
@@ -646,20 +778,21 @@ function renderState(source, currentState, memo, scale=2) {
         }
         console.log(cells.join(''))
     }
-    const stageTexts = ROOM_TEXT[currentState.stage] ?? {}
-    const roomTexts = stageTexts[currentState.room] ?? ROOM_TEXT.DEFAULT_STAGE.DEFAULT_ROOM
-    roomTexts
-    .filter((roomText) => {
-        return roomText.memoId == null || !memo.has(roomText.memoId)
+    const stageTexts = ROOM_TEXTS[currentState.stage] ?? {}
+    const roomTexts = stageTexts[currentState.room] ?? ROOM_TEXTS.DEFAULT_STAGE.DEFAULT_ROOM
+    roomTexts.keys()
+    .filter((textKey) => {
+        const memoId = `ROOM_TEXTS.${currentState.stage}.${currentState.room}.${textKey}`
+        return roomTexts.at(textKey).displayType === 'ALWAYS' || !memo.has(memoId)
     })
-    .filter((roomText) => {
-        return roomText.requirements
+    .filter((textKey) => {
+        return roomTexts.at(textKey).requirements
         .some((requirementInfo) => {
             return core.isValidRequirement(currentState, requirementInfo)
         })
     })
-    .forEach((roomText) => {
-        roomText.text
+    .forEach((textKey) => {
+        roomTexts.at(textKey).text
         .forEach((textLine) => {
             let debug = ''
             if (textLine === 'DARKNESS') {
@@ -667,7 +800,27 @@ function renderState(source, currentState, memo, scale=2) {
             }
             console.log(textLine + debug)
         })
-        memo.add(roomText.memoId)
+        const memoId = `ROOM_TEXTS.${currentState.stage}.${currentState.room}.${textKey}`
+        memo.add(memoId)
+    })
+    CUSTOM_TEXTS.keys()
+    .filter((textKey) => {
+        const memoId = `CUSTOM_TEXTS.${textKey}`
+        return CUSTOM_TEXTS.at(textKey).displayType === 'ALWAYS' || !memo.has(memoId)
+    })
+    .filter((textKey) => {
+        return CUSTOM_TEXTS.at(textKey).requirements
+        .some((requirementInfo) => {
+            return core.isValidRequirement(currentState, requirementInfo)
+        })
+    })
+    .forEach((textKey) => {
+        CUSTOM_TEXTS.at(textKey).text
+        .forEach((textLine) => {
+            console.log(textLine)
+        })
+        const memoId = `CUSTOM_TEXTS.${textKey}`
+        memo.add(memoId)
     })
     // console.log('location:', currentState.stage, currentState.room, currentState.section)
     // SCENE
@@ -682,12 +835,22 @@ function processReply(source, currentState, commands, reply, memo) {
         console.log('currentState:', currentState)
     }
     else if (replyStr.toUpperCase() === 'LOOK') {
-        const memoId = [
-            currentState.stage,
-            currentState.room,
-            currentState.section,
-        ].join('.')
-        memo.delete(memoId)
+        const stageTexts = ROOM_TEXTS[currentState.stage] ?? {}
+        const roomTexts = stageTexts[currentState.room] ?? ROOM_TEXTS.DEFAULT_STAGE.DEFAULT_ROOM
+        roomTexts.keys()
+        .filter((textKey) => {
+            return roomTexts.at(textKey).displayType === 'OPTIONAL'
+        })
+        .filter((textKey) => {
+            return roomTexts.at(textKey).requirements
+            .some((requirementInfo) => {
+                return core.isValidRequirement(currentState, requirementInfo)
+            })
+        })
+        .forEach((textKey) => {
+            const memoId = `ROOM_TEXTS.${currentState.stage}.${currentState.room}.${textKey}`
+            memo.delete(memoId)
+        })
     }
     else if (replyStr.toUpperCase().startsWith('FIND')) {
         const goal = {}
