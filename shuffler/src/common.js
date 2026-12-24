@@ -4189,57 +4189,6 @@
             },
         },
         castleEntrance: {
-            forestCutscene: {
-                // NOTE(sestren): This room does not have any purpose in logic, and is only provided to add flavor to the interactive debugger.
-                roomInfo: {
-                    width: 4608,
-                    height: 256,
-                },
-                regions: [
-                    getRegion('glade', 3584, 0, 512, 256),
-                    getRegion('drawbridge', 4096, 0, 512, 256),
-                    getRegion('main', 0, 0, 4608, 256),
-                ],
-                commands: {
-                    exitRight: {
-                        outcome: {
-                            room: 'afterDrawbridge',
-                            positionX: 136,
-                            positionY: 640,
-                        },
-                        requirements: [
-                            getMovement('basic', 'drawbridge', COST_UNKNOWN),
-                        ],
-                    },
-                    fromMainToGlade: {
-                        outcome: {
-                            positionX: 3648,
-                            positionY: 128,
-                        },
-                        requirements: [
-                            getMovement('basic', 'main', COST_FREE),
-                        ],
-                    },
-                    fromGladeToDrawbridge: {
-                        outcome: {
-                            positionX: 4128,
-                            positionY: 128,
-                        },
-                        requirements: [
-                            getMovement('basic', 'glade', COST_FREE),
-                        ],
-                    },
-                    fromGladeToMain: {
-                        outcome: {
-                            positionX: 128,
-                            positionY: 128,
-                        },
-                        requirements: [
-                            getMovement('basic', 'glade', COST_FREE),
-                        ],
-                    },
-                },
-            },
             afterDrawbridge: {
                 roomInfo: {
                     width: 512,
@@ -4596,8 +4545,8 @@
                         requirements: [
                             getMovement('batForm', 'main', COST_UNKNOWN),
                             getMovement('multipleGravityJumps', 'main', COST_UNKNOWN),
-                            getMovement('poweredMistLong', 'holeInCeiling', COST_UNKNOWN),
-                            getMovement('wolfMistRise', 'holeInCeiling', COST_UNKNOWN),
+                            getMovement('poweredMistLong', 'main', COST_UNKNOWN),
+                            getMovement('wolfMistRise', 'main', COST_UNKNOWN),
                         ],
                     },
                     exitTopWithGravityJump: getUpwardMovement('gravityJump', 'main', COST_UNKNOWN, 128, 208),
@@ -4804,21 +4753,24 @@
                     height: 512,
                 },
                 regions: [
-                    getRegion('highInTheAir', 32, 16, 192, 64),
                     getRegion('upperLeftLedge', 0, 96, 64, 64),
+                    getRegion('main', 64, 0, 112, 352),
                     getRegion('main', 0, 352, 256, 128),
                 ],
                 commands: {
                     exitTop: {
                         outcome: {
                             positionX: 128,
-                            positionY: 0 - 56, // TODO(sestren): Add velocityY
+                            positionY: 0 - 24,
                         },
                         requirements: [
-                            getMovement('batForm', 'highIntheAir', COST_UNKNOWN),
-                            // getMovement('risingUppercut', 'highIntheAir', COST_UNKNOWN),
-                            getMovement('poweredMistLong', 'highIntheAir', COST_UNKNOWN),
-                            getMovement('wolfMistRise', 'highIntheAir', COST_UNKNOWN),
+                            getMovement('batForm', 'main', COST_UNKNOWN),
+                            // getMovement('risingUppercut', 'main', COST_UNKNOWN),
+                            getMovement('poweredMistLong', 'main', COST_UNKNOWN),
+                            getMovement('batForm', 'upperLeftLedge', COST_UNKNOWN),
+                            // getMovement('risingUppercut', 'upperLeftLedge', COST_UNKNOWN),
+                            getMovement('poweredMistLong', 'upperLeftLedge', COST_UNKNOWN),
+                            getMovement('wolfMistRise', 'upperLeftLedge', COST_UNKNOWN),
                         ],
                     },
                     exitLeftUpper: {
@@ -4851,24 +4803,6 @@
                             getMovement('basic', 'main', COST_UNKNOWN),
                         ],
                     },
-                    toHighInTheAir: {
-                        outcome: {
-                            positionX: 128,
-                            positionY: 48,
-                        },
-                        requirements: [
-                            getMovement('batForm', 'main', COST_UNKNOWN),
-                            getMovement('chainedRisingUppercuts', 'main', COST_UNKNOWN),
-                            getMovement('multipleGravityJumps', 'main', COST_UNKNOWN),
-                            getMovement('poweredMistLong', 'main', COST_UNKNOWN),
-                            getMovement('wolfMistRiseVeryLong', 'main', COST_UNKNOWN),
-                            getMovement('batForm', 'upperLeftLedge', COST_UNKNOWN),
-                            getMovement('chainedRisingUppercuts', 'upperLeftLedge', COST_UNKNOWN),
-                            getMovement('multipleGravityJumps', 'upperLeftLedge', COST_UNKNOWN),
-                            getMovement('poweredMistLong', 'upperLeftLedge', COST_UNKNOWN),
-                            getMovement('wolfMistRiseLong', 'upperLeftLedge', COST_UNKNOWN),
-                        ],
-                    },
                     toMain: {
                         outcome: {
                             positionX: 128,
@@ -4876,7 +4810,6 @@
                         },
                         requirements: [
                             getMovement('basic', 'upperLeftLedge', COST_UNKNOWN),
-                            getMovement('basic', 'highInTheAir', COST_UNKNOWN),
                         ],
                     },
                     toUpperLeftLedge: {
@@ -4885,9 +4818,9 @@
                             positionY: 128,
                         },
                         requirements: [
-                            getMovement('fall', 'highInTheAir', COST_UNKNOWN),
                             getMovement('batForm', 'main', COST_UNKNOWN),
                             getMovement('chainedRisingUppercuts', 'main', COST_UNKNOWN),
+                            getMovement('multipleGravityJumps', 'main', COST_UNKNOWN),
                             getMovement('poweredMistLong', 'main', COST_UNKNOWN),
                             getMovement('wolfMistRiseLong', 'main', COST_UNKNOWN),
                         ],
@@ -5012,7 +4945,7 @@
                 },
                 regions: [
                     getRegion('main', 0, 0, 304, 672),
-                    getRegion('main', 304, 544, 208, 144),
+                    getRegion('main', 304, 528, 208, 144),
                     getRegion('upperRightLedge', 432, 96, 80, 64),
                     getRegion('middleRightLedge', 464, 352, 48, 64),
                 ],
@@ -5251,6 +5184,57 @@
                         },
                         requirements: [
                             getMovement('basic', 'main', COST_UNKNOWN),
+                        ],
+                    },
+                },
+            },
+            forestCutscene: {
+                // NOTE(sestren): This room does not have any purpose in logic, and is only provided to add flavor to the interactive debugger.
+                roomInfo: {
+                    width: 4608,
+                    height: 256,
+                },
+                regions: [
+                    getRegion('glade', 3584, 0, 512, 256),
+                    getRegion('drawbridge', 4096, 0, 512, 256),
+                    getRegion('main', 0, 0, 4608, 256),
+                ],
+                commands: {
+                    exitRight: {
+                        outcome: {
+                            room: 'afterDrawbridge',
+                            positionX: 136,
+                            positionY: 640,
+                        },
+                        requirements: [
+                            getMovement('basic', 'drawbridge', COST_UNKNOWN),
+                        ],
+                    },
+                    fromMainToGlade: {
+                        outcome: {
+                            positionX: 3648,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'main', COST_FREE),
+                        ],
+                    },
+                    fromGladeToDrawbridge: {
+                        outcome: {
+                            positionX: 4128,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'glade', COST_FREE),
+                        ],
+                    },
+                    fromGladeToMain: {
+                        outcome: {
+                            positionX: 128,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'glade', COST_FREE),
                         ],
                     },
                 },

@@ -27,6 +27,19 @@ const CUSTOM_TEXTS = [
             'could shatter spikes merely by coming into contact with them.',
         ],
     },
+// relicFaerieScroll
+    {
+        displayType: 'ONCE',
+        requirements: [
+            {
+                relicFaerieScroll: true,
+            },
+        ],
+        text: [
+            '    You now possess the Faerie Scroll relic. Unfortunately, it doesn\'t seem',
+            'very useful.',
+        ],
+    },
 // relicHolySymbol
     {
         displayType: 'ONCE',
@@ -340,9 +353,9 @@ const ROOM_TEXTS = {
                     },
                 ],
                 text: [
-                    '    TODO(sestren): Describe Attic Staircase.',
-                    '    In the upper part of the stairwell, a passageway leads to the left. In the',
-                    'lower part of the stairwell, passageways lead to the left and right.',
+                    '    You are in a tall, stone stairwell. In the upper part of the stairwell, a',
+                    'passageway leads to the left. In the lower part of the stairwell, passageways',
+                    'lead to the left and right.',
                 ],
             },
         ],
@@ -366,8 +379,8 @@ const ROOM_TEXTS = {
                     },
                 ],
                 text: [
-                    '    TODO(sestren): Describe Attic Hallway',
-                    '    Passageways lead to the left and right.'
+                    '    You are in a long, stone hallway, with stonework on the left side with some',
+                    'stairs. Passageways lead to the left and right.'
                 ],
             },
         ],
@@ -391,9 +404,8 @@ const ROOM_TEXTS = {
                     },
                 ],
                 text: [
-                    '    TODO(sestren): Describe Attic Hallway',
-                    '    A passageway leads to the left. In the floor, there is an opening that leads',
-                    'downward.'
+                    '    You are in a small, stone room. A passageway leads to the left. In the',
+                    'floor, there is an opening that leads downward.',
                 ],
             },
         ],
@@ -665,11 +677,332 @@ const ROOM_TEXTS = {
                 ],
             },
         ],
-        // 'meetingRoomWithDeath',
+        meetingRoomWithDeath: [
+            // Section name
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusMetDeathInCastleEntrance: false,
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, GRIM SPECTACLE',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusMetDeathInCastleEntrance: true,
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, NOT-SO-GRIM SPECTACLE',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'upperLeftLedge',
+                        statusMetDeathInCastleEntrance: false,
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, GRIM SPECTACLE (LEDGE)',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'upperLeftLedge',
+                        statusMetDeathInCastleEntrance: true,
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, NOT-SO-GRIM SPECTACLE (LEDGE)',
+                ],
+            },
+            // Section description
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusMetDeathInCastleEntrance: false,
+                    },
+                ],
+                text: [
+                    '    You are in a narrow courtyard with high walls. Some distance away, you see',
+                    'several impaled corpses, now reduced to skeletons from decay and the elements.',
+                    'Winged grotesques peer down on the scene, as if in awe of the grim spectacle.',
+                ],
+            },
+            {
+                displayType: 'SECRET',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusMetDeathInCastleEntrance: true,
+                    },
+                ],
+                text: [
+                    '    You are in a narrow courtyard with high walls. Some distance away, you see',
+                    'several impaled skeletons. After looking closer, you notice that someone has',
+                    'placed a bright-red clown nose on each one.',
+                    '    Who would do such a thing?',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'upperLeftLedge',
+                        statusMetDeathInCastleEntrance: false,
+                    },
+                ],
+                text: [
+                    '    You are on a high-up ledge in a narrow courtyard with high walls. Some',
+                    'distance away, you see several impaled corpses, now reduced to skeletons from',
+                    'decay and the elements. Winged grotesques peer down on the scene, as if in awe',
+                    'of the grim spectacle.',
+                ],
+            },
+            {
+                displayType: 'SECRET',
+                requirements: [
+                    {
+                        section: 'upperLeftLedge',
+                        statusMetDeathInCastleEntrance: true,
+                    },
+                ],
+                text: [
+                    '    You are on a high-up ledge in a narrow courtyard with high walls. Some',
+                    'distance away, you see several impaled skeletons. After looking closer, you',
+                    'notice that someone has placed a bright-red clown nose on each one.',
+                    '    Who would do such a thing?',
+                ],
+            },
+            // Special
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                    {
+                        section: 'upperLeftLedge',
+                    },
+                ],
+                text: [
+                    '    The storm clouds in the distance twist into a vortex. Floating in midair, a',
+                    'marotte suddenly appears, contorting wildly for a bit before finally halting',
+                    'several feet above the ground.',
+                    '    Materializing beneath the marotte, with it casually resting on his',
+                    'shoulder, is a court jester, his legs dangling awkwardly as he floats',
+                    'inexplicably several feet off the ground.',
+                    '',
+                    ' "Since I have your attention, why don\'t you sit a spell.',
+                    '  You\'re here for revenge, that much I can tell.',
+                    '',
+                    '  We could argue all day about where to place blame.',
+                    '  I\'m the lord of this castle, and this is all just a game.',
+                    '',
+                    '  I\'ll not ask that you join me, but that you cease your attack.',
+                    '  Until you come to your senses, you won\'t get ... these ... back."',
+                    '',
+                    '    With that, he gestures towards you, and an unseen force snatches all of',
+                    'your equipment off of you, which disappears into the void.',
+                    '    Before you can protest, the jester takes one look at the impaled corpses',
+                    'behind him, shakes his head in disapproval, and vanishes.',
+                ],
+            },
+            // Section description (continued)
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    On the ground, passageways lead to the left and right. Up high, you can',
+                    'make out a ledge on the left. Higher still, there is a large opening at the',
+                    'top.',
+                ],
+            },
+        ],
+            // main
+            // upperLeftLedge
         // 'stairwellAfterDeath',
         // 'gargoyleRoom',
         // 'heartMaxUpRoom',
-        // 'cubeOfZoeRoom',
+        cubeOfZoeRoom: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, ZOE\'S ROOM',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a room composed of two halves that rest on the ground floor. The',
+                    'left half forms a spiral staircase connecting three floors, while the right half',
+                    'has no stairs of any kind, forming a kind of shaft.',
+                    '    On the lower floor, passageways lead to the left and right.',
+                    '    On the middle floor of the staircase, a passageway leads to the left.',
+                    '    There are two ledges along the right side of the shaft, one in line with the',
+                    'middle floor, the other in line with the upper floor. On the upper ledge, a',
+                    'pressure plate and a red door can be seen.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToMarbleGalleryOpened: false,
+                    },
+                ],
+                text: [
+                    '    On the upper floor, there is a red door leading to the left, and a heavy,',
+                    'stone block attached to some kind of pulley system is blocking access to the',
+                    'right side.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToMarbleGalleryOpened: true,
+                    },
+                ],
+                text: [
+                    '    On the upper floor, there are two red doors, one leading to the left, and',
+                    'the other to the right.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'upperRightLedge',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, MERMAN ROOM (UPPER-RIGHT LEDGE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'upperRightLedge',
+                        statusPassageFromCastleEntranceToMarbleGalleryOpened: false,
+                    },
+                ],
+                text: [
+                    '    You are on the upper-right ledge of a room composed of three floors and a',
+                    'spiral staircase. On the ground to the left, there is a pressure plate. Beyond',
+                    'that, a heavy, stone block attached to some kind of pulley system is blocking',
+                    'access to the left side. It looks like you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        section: 'upperRightLedge',
+                        statusPassageFromCastleEntranceToMarbleGalleryOpened: true,
+                    },
+                ],
+                text: [
+                    '   You stand on the pressure plate. With an audible click, the pulley system',
+                    'activates, releasing a stone counterweight in the ceiling. As it slowly',
+                    'descends, the stone barricade is lifted into a hollow space hidden in the',
+                    'ceiling.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'upperRightLedge',
+                        statusPassageFromCastleEntranceToMarbleGalleryOpened: true,
+                    },
+                ],
+                text: [
+                    '    You are on the upper-right ledge of a room composed of three floors and a',
+                    'spiral staircase. On the upper floor, there are two red doors, one leading to',
+                    'the left, and the other to the right. It looks like you can safely drop down',
+                    'from here.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'middleRightLedge',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, MERMAN ROOM (MIDDLE-RIGHT LEDGE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'middleRightLedge',
+                    },
+                ],
+                text: [
+                    '    You are on the middle-right ledge of a room composed of three floors and a',
+                    'spiral staircase. It looks like you can safely drop down from here.',
+                    '    A passageway leads to the right.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                        locationCubeOfZoe: false,
+                    },
+                ],
+                text: [
+                    '    There is a mysterious orb here, perched atop a pedestal on the upper floor.',
+                ],
+            },
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        section: 'main',
+                        locationCubeOfZoe: true,
+                    },
+                ],
+                text: [
+                    '    You shatter the mysterious orb, revealing its contents.',
+                ],
+            },
+        ],
         // 'shortcutToWarpRooms',
         // 'lifeMaxUpRoom',
         forestCutscene: [
@@ -839,7 +1172,7 @@ function processReply(source, currentState, commands, reply, memo) {
         const roomTexts = stageTexts[currentState.room] ?? ROOM_TEXTS.DEFAULT_STAGE.DEFAULT_ROOM
         roomTexts.keys()
         .filter((textKey) => {
-            return roomTexts.at(textKey).displayType === 'OPTIONAL'
+            return ['OPTIONAL', 'SECRET'].includes(roomTexts.at(textKey).displayType)
         })
         .filter((textKey) => {
             return roomTexts.at(textKey).requirements
@@ -999,6 +1332,22 @@ const argv = yargs(process.argv.slice(2))
                 progressionRewardTracking: true,
             }
             const memo = new Set()
+            // Add every SECRET text to the memo so it is initially hidden
+            Object.entries(ROOM_TEXTS)
+            .forEach(([stageName, stageTexts]) => {
+                Object.entries(stageTexts)
+                .forEach(([roomName, roomTexts]) => {
+                    roomTexts.keys()
+                    .filter((textKey) => {
+                        return roomTexts.at(textKey).displayType === 'SECRET'
+                    })
+                    .forEach((textKey) => {
+                        const memoId = `ROOM_TEXTS.${stageName}.${roomName}.${textKey}`
+                        memo.add(memoId)
+                    })
+                })
+            })
+            console.log('memo:', memo)
             let currentState = structuredClone(startingState)
             argv.replies
             .forEach((reply) => {
