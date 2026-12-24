@@ -100,6 +100,54 @@ const ROOM_TEXTS = {
             },
         ],
     },
+    // abandonedMine: [
+    //     'wolfsHeadColumn',
+    //     'wellLitSkullRoom',
+    //     'cerberusRoom',
+    //     'demonSwitch',
+    //     'venusWeedRoom',
+    //     'snakeColumn',
+    //     'peanutsRoom',
+    //     'fourWayIntersection',
+    //     'lowerStairwell',
+    //     'karmaCoinRoom',
+    //     'bend',
+    //     'demonCard',
+    //     'loadingRoomToCatacombs',
+    //     'loadingRoomToWarpRooms',
+    //     'loadingRoomToUndergroundCaverns',
+    //     'saveRoom',
+    // alchemyLaboratory: [
+    //     'batCardRoom',
+    //     'exitToRoyalChapel',
+        // Maria --> Jester
+    //     'blueDoorHallway',
+    //     'bloodyZombieHallway',
+    //     'cannonRoom',
+    //     'clothCapeRoom',
+    //     'sunglassesRoom',
+    //     'glassVats',
+    //     'skillOfWolfRoom',
+    //     'heartMaxUpRoom',
+    //     'entryway',
+    //     'tallSpittleboneRoom',
+    //     'emptyZigZagRoom',
+    //     'shortZigZagRoom',
+    //     'tallZigZagRoom',
+    //     'secretLifeMaxUpRoom',
+    //     'slograAndGaibonRoom',
+    //     'boxPuzzleRoom',
+    //     'redSkeletonLiftRoom',
+    //     'tetrominoRoom',
+    //     'exitToMarbleGallery',
+    //     'corridorToElevator',
+    //     'elevatorShaft',
+    //     'saveRoomA',
+    //     'saveRoomB',
+    //     'saveRoomC',
+    //     'loadingRoomToMarbleGallery',
+    //     'loadingRoomToRoyalChapel',
+    //     'loadingRoomToCastleEntrance',
     castleEntrance: {
         afterDrawbridge: [
             {
@@ -678,7 +726,6 @@ const ROOM_TEXTS = {
             },
         ],
         meetingRoomWithDeath: [
-            // Section name
             {
                 displayType: 'ALWAYS',
                 requirements: [
@@ -727,7 +774,6 @@ const ROOM_TEXTS = {
                     'CASTLE ENTRANCE, NOT-SO-GRIM SPECTACLE (LEDGE)',
                 ],
             },
-            // Section description
             {
                 displayType: 'OPTIONAL',
                 requirements: [
@@ -787,7 +833,6 @@ const ROOM_TEXTS = {
                     '    Who would do such a thing?',
                 ],
             },
-            // Special
             {
                 displayType: 'ONCE',
                 requirements: [
@@ -821,7 +866,6 @@ const ROOM_TEXTS = {
                     'behind him, shakes his head in disapproval, and vanishes.',
                 ],
             },
-            // Section description (continued)
             {
                 displayType: 'OPTIONAL',
                 requirements: [
@@ -836,11 +880,105 @@ const ROOM_TEXTS = {
                 ],
             },
         ],
-            // main
-            // upperLeftLedge
-        // 'stairwellAfterDeath',
-        // 'gargoyleRoom',
-        // 'heartMaxUpRoom',
+        stairwellAfterDeath: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, LONELY STAIRWELL',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in an empty stairwell. Passageways at the top and bottom both lead',
+                    'left.',
+                ],
+            },
+        ],
+        gargoyleRoom: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, GROTESQUE ROOM',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'pit',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, GROTESQUE ROOM (PIT)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are on an archway high above an open pit. Two grotesques sit here, as if',
+                    'on watch. Passageways lead left and right from here, and a pit is seen below.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'pit',
+                    },
+                ],
+                text: [
+                    '    You are midair beneath an archway and over an open pit. With flight, you',
+                    'could reach the archway, otherwise, your only other option is to fall.',
+                ],
+            },
+        ],
+        heartMaxUpRoom: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, PEDESTAL ROOM (HEART)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small room with a pedestal. There is nothing perched atop it,',
+                    'but you can make out an engraving in the shape of a heart. A doorway leads right',
+                    'from here.',
+                ],
+            },
+        ],
         cubeOfZoeRoom: [
             {
                 displayType: 'ALWAYS',
@@ -1003,8 +1141,127 @@ const ROOM_TEXTS = {
                 ],
             },
         ],
-        // 'shortcutToWarpRooms',
-        // 'lifeMaxUpRoom',
+        shortcutToWarpRooms: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SHORTCUT TO WARP ROOMS (LEFT SIDE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToWarpRoomsOpened: false,
+                    },
+                ],
+                text: [
+                    '    You are on the left side of a small room that contains a pressure plate',
+                    'on the ground. Blocking access to the right half stands a wooden barricade.',
+                    'Beyond it, you can see a passageway leading to the right.',
+                    '    It looks like you can use the pressure plate to lower the barrier and reach',
+                    'the right side.',
+                    '    A red door leads to the left.',
+                ],
+            },
+            {
+                displayType: 'ONCE',
+                requirements: [
+                    {
+                        statusPassageFromCastleEntranceToWarpRoomsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You stand on the pressure plate. With a click, the wooden barricade to your',
+                    'right begins lowering. Grinding can be heard as it sinks into the stonework',
+                    'beneath, eventually disappearing out of view.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        statusPassageFromCastleEntranceToWarpRoomsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You are on the left side of a small room. A red door leads to the left, and',
+                    'a passageway leads to the right.',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SHORTCUT TO WARP ROOMS (RIGHT SIDE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                        statusPassageFromCastleEntranceToWarpRoomsOpened: false,
+                    },
+                ],
+                text: [
+                    '    You are on the right side of a small room. Blocking access to the left half',
+                    'stands a wooden barricade. Beyond the barricade, a red door can be seen, as well',
+                    'as a pressure plate on the ground.',
+                    '    A passageway leads to the right.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'rightSide',
+                        statusPassageFromCastleEntranceToWarpRoomsOpened: true,
+                    },
+                ],
+                text: [
+                    '    You are on the right side of a small room. A passageway leads to the right. A',
+                    'barricade blocks passage to the left, beyond which you can see a red door.',
+                ],
+            },
+        ],
+        lifeMaxUpRoom: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, PEDESTAL ROOM (LIFE)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small room with a pedestal. There is nothing perched atop it,',
+                    'but you can make out an engraving in the shape of a life vessel. A doorway leads',
+                    'left from here.',
+                ],
+            },
+        ],
         forestCutscene: [
             {
                 displayType: 'ALWAYS',
@@ -1078,14 +1335,468 @@ const ROOM_TEXTS = {
                 ],
             },
         ],
-        // 'loadingRoomToMarbleGallery',
-        // 'loadingRoomToWarpRooms',
-        // 'loadingRoomToAlchemyLaboratory',
-        // 'loadingRoomToUndergroundCaverns',
-        // 'saveRoomA',
-        // 'saveRoomB',
-        // 'saveRoomC',
+        loadingRoomToMarbleGallery: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, LOADING ROOM TO MARBLE GALLERY',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in an empty hallway between two stages. Passageways lead to the left',
+                    'and right.',
+                ],
+            },
+        ],
+        loadingRoomToWarpRooms: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, LOADING ROOM TO WARP ROOMS',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in an empty hallway between two stages. Passageways lead to the left',
+                    'and right.',
+                ],
+            },
+        ],
+        loadingRoomToAlchemyLaboratory: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, LOADING ROOM TO ALCHEMY LABORATORY',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in an empty hallway between two stages. Passageways lead to the left',
+                    'and right.',
+                ],
+            },
+        ],
+        loadingRoomToUndergroundCaverns: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, LOADING ROOM TO UNDERGROUND CAVERNS',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in an empty hallway between two stages. Passageways lead to the left',
+                    'and right.',
+                ],
+            },
+        ],
+        saveRoomA: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SAVE ROOM (A)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small, ornate-looking room. In the center floats a mysterious,',
+                    'pulsing shape. A doorway leads to the left.',
+                ],
+            },
+        ],
+        saveRoomB: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SAVE ROOM (B)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small, ornate-looking room. In the center floats a mysterious,',
+                    'pulsing shape. A doorway leads to the right.',
+                ],
+            },
+        ],
+        saveRoomC: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, SAVE ROOM (C)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are in a small, ornate-looking room. In the center floats a mysterious,',
+                    'pulsing shape. A doorway leads to the right.',
+                ],
+            },
+        ],
     },
+    // castleKeep: [
+    //     'upperAttic',
+    //     'lowerAttic',
+    //     'keepArea',
+        // Richter and Shaft --> Jester
+    //     'ghostCardRoom',
+    //     'bend',
+    //     'falchionRoom',
+    //     'lionTorchPlatform',
+    //     'dualPlatforms',
+    //     'tyrfingRoom',
+    //     'saveRoomA',
+    //     'loadingRoomToClockTower',
+    //     'loadingRoomToWarpRooms',
+    //     'loadingRoomToRoyalChapel',
+    //     'triggerTeleporterToClockTower',
+    //     'triggerTeleporterToRoyalChapel',
+    //     'triggerTeleporterToWarpRooms',
+    // catacombs: [
+    //     'roomId00',
+    //     'mormegilRoom',
+    //     'roomId02',
+    //     'granfaloonsLair',
+    //     'roomId04',
+    //     'roomId05',
+    //     'smallGremlinRoom',
+    //     'saveRoomA',
+    //     'walkArmorRoom',
+    //     'icebrandRoom',
+    //     'leftLavaPath',
+    //     'ballroomMaskRoom',
+    //     'rightLavaPath',
+    //     'catEyeCircletRoom',
+    //     'roomId14',
+    //     'saveRoomB',
+    //     'hellfireBeastRoom',
+    //     'exitToAbandonedMine',
+    //     'boneArkRoom',
+    //     'roomId19',
+    //     'roomId20',
+    //     'roomId21',
+    //     'roomId22',
+    //     'roomId23',
+    //     'pitchBlackSpikeMaze',
+    //     'roomId25',
+    //     'roomId26',
+    //     'spikeBreakerRoom',
+    //     'loadingRoomToAbandonedMine',
+    //     'triggerTeleporterToAbandonedMine',
+    // clockTower: [
+    //     'karasumansRoom',
+    //     'pathToKarasuman',
+    //     'healingMailRoom',
+    //     'pendulumRoom',
+    //     'spire',
+    //     'hiddenArmory',
+    //     'leftGearRoom',
+    //     'rightGearRoom',
+    //     'exitToCourtyard',
+    //     'belfry',
+    //     'openCourtyard',
+    //     'stairwellToOuterWall',
+    //     'fireOfBatRoom',
+    //     'loadingRoomToOuterWall',
+    //     'loadingRoomToCastleKeep',
+    //     'triggerTeleporterToCastleKeep',
+    //     'triggerTeleporterToOuterWall',
+    // colosseum: [
+    //     'holySwordRoom',
+    //     'topOfLeftSpiralStaircase',
+    //     'bladeMasterRoom',
+    //     'topOfRightSpiralStaircase',
+    //     'passagewayBetweenArenaAndRoyalChapel',
+    //     'arena',
+        // Richter --> Jester
+    //     'topOfElevatorShaft',
+    //     'spiralStaircases',
+    //     'valhallaKnightRoom',
+    //     'fountainRoom',
+    //     'bloodCloakRoom',
+    //     'bottomOfElevatorShaft',
+    //     'leftSideArmory',
+    //     'rightSideArmory',
+    //     'loadingRoomToRoyalChapel',
+    //     'loadingRoomToOlroxsQuarters',
+    //     'saveRoomA',
+    //     'saveRoomB',
+    //     'triggerTeleporterToRoyalChapel',
+    //     'triggerTeleporterToOlroxsQuarters',
+    // longLibrary: [
+    //     'lesserDemonArea',
+    //     'secretBookcaseRoom',
+    //     'holyRodRoom',
+    //     'dhuronAndFleaArmorRoom',
+    //     'shop',
+                // Librarian --> Jester
+    //     'outsideShop',
+    //     'fleaManRoom',
+    //     'faerieCardRoom',
+    //     'threeLayerRoom',
+    //     'spellbookArea',
+    //     'dhuronAndFleaManRoom',
+    //     'footOfStaircase',
+    //     'exitToOuterWall',
+    //     'loadingRoomToOuterWall',
+    //     'saveRoomA',
+    //     'triggerTeleporterToOuterWall',
+    // marbleGallery: [
+    //     'sShapedHallways',
+    //     'tallStainedGlassWindows',
+    //     'spiritOrbRoom',
+    //     'stainedGlassCorner',
+    //     'beneathDropoff',
+    //     'dropoff',
+    //     'entrance',
+    //     'stopwatchRoom',
+    //     'longHallway',
+    //     'clockRoom',
+                // Maria --> Jester
+    //     'leftOfClockRoom',
+    //     'emptyRoom',
+    //     'blueDoorRoom',
+    //     'pathwayAfterLeftStatue',
+    //     'pathwayAfterRightStatue',
+    //     'ouijaTableStairway',
+    //     'threePaths',
+    //     'stairwellToUndergroundCaverns',
+    //     'slingerStaircase',
+    //     'rightOfClockRoom',
+    //     'gravityBootsRoom',
+    //     'elevatorRoom',
+    //     'powerUpRoom',
+    //     'beneathLeftTrapdoor',
+    //     'beneathRightTrapdoor',
+    //     'alucartRoom',
+    //     'loadingRoomToOuterWall',
+    //     'loadingRoomToUndergroundCaverns',
+    //     'loadingRoomToAlchemyLaboratory',
+    //     'loadingRoomToOlroxsQuarters',
+    //     'loadingRoomToCastleEntrance',
+    //     'saveRoomA',
+    //     'saveRoomB',
+    //     'triggerTeleporterToOlroxsQuarters',
+    //     'triggerTeleporterToOuterWall',
+    //     'triggerTeleporterToAlchemyLaboratory',
+    //     'triggerTeleporterToUndergroundCaverns',
+    //     'triggerTeleporterToCastleCenter',
+    //     'triggerTeleporterToCastleEntrance',
+    // olroxsQuarters: [
+    //     'skelerangRoom',
+    //     'bottomOfStairwell',
+    //     'grandStaircase',
+    //     'secretOnyxRoom',
+    //     'hammerAndBladeRoom',
+    //     'emptyRoom',
+    //     'tallShaft',
+    //     'prison',
+    //     'openCourtyard',
+    //     'emptyCells',
+    //     'garnetRoom',
+    //     'narrowHallwayToOlrox',
+    //     'olroxsRoom',
+    //     'echoOfBatRoom',
+    //     'swordCardRoom',
+    //     'catwalkCrypt',
+    //     'saveRoomA',
+    //     'loadingRoomToMarbleGallery',
+    //     'loadingRoomToColosseum',
+    //     'loadingRoomToWarpRooms',
+    //     'loadingRoomToRoyalChapel',
+    //     'triggerTeleporterToRoyalChapel',
+    //     'triggerTeleporterToWarpRooms',
+    //     'triggerTeleporterToColosseum',
+    //     'triggerTeleporterToMarbleGallery',
+    // outerWall: [
+    //     'loadingRoomToWarpRooms',
+    //     'topOfOuterWall',
+    //     'exitToClockTower',
+    //     'telescopeRoom',
+    //     'lowerMedusaRoom',
+    //     'jewelKnucklesRoom',
+    //     'secretPlatformRoom',
+    //     'exitToMarbleGallery',
+    //     'garnetVaseRoom',
+    //     'blueAxeKnightRoom',
+    //     'garlicRoom',
+    //     'doppelgangerRoom',
+    //     'gladiusRoom',
+    //     'elevatorShaftRoom',
+    //     'saveRoomA',
+    //     'loadingRoomToClockTower',
+    //     'loadingRoomToLongLibrary',
+    //     'saveRoomB',
+    //     'loadingRoomToMarbleGallery',
+    //     'triggerTeleporterToClockTower',
+    //     'triggerTeleporterToWarpRooms',
+    //     'triggerTeleporterToLongLibrary',
+    //     'triggerTeleporterToMarbleGallery',
+    // royalChapel: [
+    //     'silverRingRoom',
+                // Maria --> Jester
+    //     'spikeHallway',
+    //     'walkwayBetweenTowers',
+    //     'walkwayLeftOfHippogryph',
+    //     'hippogryphRoom',
+                // Maria --> Jester
+    //     'walkwayRightOfHippogryph',
+    //     'pushingStatueShortcut',
+    //     'confessionalBooth',
+    //     'gogglesRoom',
+    //     'nave',
+    //     'emptyRoom',
+    //     'chapelStaircase',
+    //     'statueLedge',
+    //     'leftTower',
+    //     'middleTower',
+    //     'loadingRoomToCastleKeep',
+    //     'saveRoomB',
+    //     'rightTower',
+    //     'saveRoomA',
+    //     'loadingRoomToAlchemyLaboratory',
+    //     'loadingRoomToColosseum',
+    //     'loadingRoomToOlroxsQuarters',
+    //     'triggerTeleporterToCastleKeep',
+    //     'triggerTeleporterToOlroxsQuarters',
+    //     'triggerTeleporterToColosseum',
+    //     'triggerTeleporterToAlchemyLaboratory',
+    // undergroundCaverns: [
+    //     'longDrop',
+    //     'hiddenCrystalEntrance',
+    //     'crystalBend',
+    //     'tallStairwell',
+    //     'plaqueRoomWithLifeMaxUp',
+    //     'smallStairwell',
+    //     'claymoreStairwell',
+    //     'mealTicketsAndMoonstoneRoom',
+    //     'plaqueRoomWithBreakableWall',
+    //     'roomId09',
+    //     'roomId10',
+    //     'roomId11',
+    //     'roomId12',
+    //     'holySymbolRoom',
+    //     'pentagramRoom',
+    //     'dKBridge',
+    //     'exitToAbandonedMine',
+    //     'dKButton',
+    //     'roomId18',
+    //     'roomId19',
+    //     'exitToCastleEntrance',
+    //     'mermanStatueRoom',
+    //     'iceFloeRoom',
+    //     'rightFerrymanRoute',
+    //     'crystalCloakRoom',
+    //     'leftFerrymanRoute',
+    //     'waterfall',
+    //     'scyllaRoom',
+    //     'scyllaWyrmRoom',
+    //     'risingWaterRoom',
+    //     'bandannaRoom',
+    //     'loadingRoomToCastleEntrance',
+    //     'loadingRoomToMarbleGallery',
+    //     'loadingRoomToAbandonedMine',
+    //     'saveRoomA',
+    //     'saveRoomB',
+    //     'saveRoomC',
+    //     'falseSaveRoom',
+    //     'triggerTeleporterToMarbleGallery',
+    //     'triggerTeleporterToBossSuccubus',
+    //     'triggerTeleporterToAbandonedMine',
+    //     'triggerTeleporterToCastleEntrance',
+    // warpRooms: [
+    //     'warpRoomToCastleKeep',
+    //     'warpRoomToOlroxsQuarters',
+    //     'warpRoomToOuterWall',
+    //     'warpRoomToCastleEntrance',
+    //     'warpRoomToAbandonedMine',
+    //     'loadingRoomToAbandonedMine',
+    //     'loadingRoomToCastleEntrance',
+    //     'loadingRoomToOlroxsQuarters',
+    //     'loadingRoomToOuterWall',
+    //     'loadingRoomToCastleKeep',
+    //     'triggerTeleporterToCastleKeep',
+    //     'triggerTeleporterToOuterWall',
+    //     'triggerTeleporterToOlroxsQuarters',
+    //     'triggerTeleporterToCastleEntrance',
+    //     'triggerTeleporterToAbandonedMine',
 }
 
 function renderState(source, currentState, memo, scale=2) {

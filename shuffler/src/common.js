@@ -4762,6 +4762,7 @@
                         outcome: {
                             positionX: 128,
                             positionY: 0 - 24,
+                            statusMetDeathInCastleEntrance: true,
                         },
                         requirements: [
                             getMovement('batForm', 'main', COST_UNKNOWN),
