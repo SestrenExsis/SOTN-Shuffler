@@ -100,23 +100,487 @@ const ROOM_TEXTS = {
             },
         ],
     },
-    // abandonedMine: [
-    //     'wolfsHeadColumn',
-    //     'wellLitSkullRoom',
-    //     'cerberusRoom',
-    //     'demonSwitch',
-    //     'venusWeedRoom',
-    //     'snakeColumn',
-    //     'peanutsRoom',
-    //     'fourWayIntersection',
-    //     'lowerStairwell',
-    //     'karmaCoinRoom',
-    //     'bend',
-    //     'demonCard',
-    //     'loadingRoomToCatacombs',
-    //     'loadingRoomToWarpRooms',
-    //     'loadingRoomToUndergroundCaverns',
-    //     'saveRoom',
+    abandonedMine: {
+        wolfsHeadColumn: [
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'layer0',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, TALL SNAKE COLUMN (UPPER LEDGE)',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'layer1',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, TALL SNAKE COLUMN (TOP)',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'layer2',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, TALL SNAKE COLUMN (MIDDLE)',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'layer3',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, TALL SNAKE COLUMN (WOLF\'S MOUTH)',
+                ],
+            },
+            {
+                displayType: 'ALWAYS',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    'CASTLE ENTRANCE, TALL SNAKE COLUMN (BOTTOM)',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer0',
+                    },
+                ],
+                text: [
+                    '    You are on a ledge at the top of a tall room supported by a large, green',
+                    'stone column running down the center. The carving of a giant snake\'s head can',
+                    'be seen just above you. A red door leads to the right.',
+
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer0',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer0',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer0',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer0',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer0',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can drop down from here, although you are not exactly',
+                    'sure how or if you will manage to return if you do.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer1',
+                    },
+                ],
+                text: [
+                    '    You are on one of several ledges jutting out from the stone walls and the',
+                    'central column of this room. Beneath you, two large, stone eyes peer up at you,',
+                    'attached to a much larger stone ledge in the shape of a wolf\'s head that has',
+                    'been carved into the side of the wall.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges you can reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges, but they are just out of reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer1',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can drop down from here, although you are not exactly',
+                    'sure how or if you will manage to return if you do.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer2',
+                    },
+                ],
+                text: [
+                    '    You are at eye level with a large, stone carving of a wolf\'s head. Each eye',
+                    'is as big as your head, and they peer upward, as if looking to the moon.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges you can reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges, but they are just out of reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer2',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can drop down from here, although you are not exactly',
+                    'sure how or if you will manage to return if you do.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer3',
+                    },
+                ],
+                text: [
+                    '    You are peering into the gaping maw of a large, stone carving of a wolf\'s',
+                    'head. Each tooth of the stone carving is as big as a man\'s arm. In the very',
+                    'back of the wolf\'s mouth, you can make out a passageway heading right.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges you can reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges, but they are just out of reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can safely drop down from here.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'layer3',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    It looks like you can drop down from here, although you are not exactly',
+                    'sure how or if you will manage to return if you do.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                    },
+                ],
+                text: [
+                    '    You are on the ground floor of a tall room supported by a large, green',
+                    'stone column running down the center. The scaly body of a giant snake is carved',
+                    'into it, and spirals up the length. Above you, you can see the underside of a',
+                    'large, stone carving of a wolf\'s head. A passageway leads to the right.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        progressionBatTransformation: true,
+                    },
+                    {
+                        section: 'main',
+                        progressionDoubleJump: true,
+                    },
+                    {
+                        section: 'main',
+                        progressionMistTransformation: true,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges you can reach.',
+                ],
+            },
+            {
+                displayType: 'OPTIONAL',
+                requirements: [
+                    {
+                        section: 'main',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionLongerMistDuration: false,
+                    },
+                    {
+                        section: 'main',
+                        progressionBatTransformation: false,
+                        progressionDoubleJump: false,
+                        progressionMistTransformation: false,
+                        progressionLongerMistDuration: true,
+                    },
+                ],
+                text: [
+                    '    Above you, there are ledges, but they are just out of reach.',
+                ],
+            },
+        ],
+        // wellLitSkullRoom: [
+        // cerberusRoom: [
+        // demonSwitch: [
+        // venusWeedRoom: [
+        // snakeColumn: [
+        // peanutsRoom: [
+        // fourWayIntersection: [
+        // lowerStairwell: [
+        // karmaCoinRoom: [
+        // bend: [
+        // demonCard: [
+        // loadingRoomToCatacombs: [
+        // loadingRoomToWarpRooms: [
+        // loadingRoomToUndergroundCaverns: [
+        // saveRoom: [
+    },
     // alchemyLaboratory: [
     //     'batCardRoom',
     //     'exitToRoyalChapel',
