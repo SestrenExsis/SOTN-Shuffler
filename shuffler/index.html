@@ -144,8 +144,14 @@
                 <input id="generateButton" type="submit" value="Generate a seed file in .PPF format" disabled />
                 <p id="generationStatus"></p>
                 <p><button id="downloadPPFButton" type="button" hidden></button></p>
-                <p id="debugInfo"></p>
             </div>
+            <div>
+                <textarea id="terminalOutput" cols="80" rows="1" readonly style="font-family: monospace; font-size: 1.1rem; font-weight: bold; color: #1AE61A; background-color: black"></textarea>
+            </div>
+            <div>
+                <input type="text" id="terminalInput" hidden placeholder="> TYPE COMMANDS HERE" size="80" style="font-family: monospace; font-size: 1.1rem; font-weight: bold; color: #1AE61A; background-color: black" />
+            </div>
+            <br />
         </div>
     </body>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.1/seedrandom.min.js"></script>
@@ -154,6 +160,7 @@
     <script src="src/common.js"></script>
     <script src="src/enemy-drop-randomizer.js"></script>
     <script src="src/gear-randomizer.js"></script>
+    <script src="src/interactive-player.js"></script>
     <script src="src/item-randomizer.js"></script>
     <script src="src/music-shuffler.js"></script>
     <script src="src/reward-shuffler.js"></script>
@@ -363,6 +370,17 @@
             button.textContent = 'Download ' + fileName
             button.hidden = false
             document.getElementById('generationStatus').innerHTML = `<strong>Finished</strong> generating after ${processedOptions.analysis.solver.attempts} attempt(s)!`
+            document.getElementById('terminalOutput').innerHTML = `Debug info: [${shortDescription}]`
+            const debugInfo = sotnShuffler.core.getDebugInfo(data.extraction, processedOptions, shortDescription)
+            // ...
+            document.getElementById('terminalOutput').rows = 23
+            document.getElementById('terminalInput').hidden = false
+            document.getElementById('terminalInput').focus()
+            data.playerInstance = sotnShuffler.interactivePlayer.getNewInstance(debugInfo)
+            const terminalOutput = sotnShuffler.interactivePlayer.getRenderedState(data.playerInstance)
+            document.getElementById('terminalOutput').innerHTML = terminalOutput.join('\n')
+            const commands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
+            console.log(terminalOutput.join('\n'))
         }
 
         document.getElementById('binFile')
@@ -407,8 +425,13 @@
         .addEventListener('click', () => {
             document.getElementById('downloadPPFButton').hidden = true
             document.getElementById('generationStatus').innerHTML = '<strong>Generating</strong> ... if one of the bolded options above was selected, this may take a few minutes.'
-            document.getElementById('debugInfo').innerHTML = ''
+            document.getElementById('terminalOutput').innerHTML = 'Debug info: PENDING ...'
             setTimeout(generateSeed, 5)
+        })
+
+        document.getElementById('terminalInput')
+        .addEventListener('change', (e) => {
+            document.getElementById('terminalOutput').innerHTML = e.target.value
         })
     </script>
 </html>

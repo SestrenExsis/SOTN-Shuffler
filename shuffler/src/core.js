@@ -6116,9 +6116,43 @@
         return result
     }
 
+    function getDebugInfo(extractionData, processedOptions, shortDescription) {
+        const result = {
+            analysis: {
+                locationRewards: processedOptions.analysis.locationRewards,
+                roomPositions: processedOptions.analysis.roomPositions,
+                solver: processedOptions.analysis.solver,
+                stageLinks: processedOptions.analysis.stageLinks,
+                stageNodeGroups: processedOptions.analysis.stageNodeGroups,
+            },
+            roomData: {},
+            logic: processedOptions.logic,
+            seeds: processedOptions.seeds,
+            shortDescription: shortDescription,
+        }
+        Object.entries(extractionData.stages)
+        .forEach(([stageName, stageInfo]) => {
+            result.roomData[stageName] = {}
+            Object.entries(stageInfo.rooms.aliases)
+            .forEach(([roomName, roomIndex]) => {
+                const roomInfo = stageInfo.rooms.data[roomIndex]
+                result.roomData[stageName][roomName] = {
+                    left: roomInfo.left,
+                    top: roomInfo.top,
+                    right: roomInfo.right,
+                    bottom: roomInfo.bottom,
+                    rows: roomInfo._rows,
+                    columns: roomInfo._columns,
+                }
+            })
+        })
+        return result
+    }
+
     const exports = {
         VERSION: VERSION,
         findGoal: common.findGoal,
+        getDebugInfo: getDebugInfo,
         getShortDescription: getShortDescription,
         isValidRequirement: common.isValidRequirement,
         processOptions: processOptions,
