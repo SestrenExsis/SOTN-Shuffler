@@ -14,8 +14,6 @@
     // 789
     // 4.6
     // 123
-    // ((go|head|leave|move|exit) )?(8|n|north|u|up).*
-    // ((go|head|leave|move|exit) )?(9|ne|north ?east|ur|up ?right)
     // Easter eggs
     //   Castle Escape?
     //   abandonedMine
@@ -2299,29 +2297,29 @@
 
     const ALIASES = {
         // verbs
-        GET: '(break|check|get|grab|pick( |\\-)?up|shatter|smash|take)',
+        GET: '(break|check|get|grab|pick( *|\\-)?up|shatter|smash|take)',
         GO: '((exit|fly|go|head|leave|jump|move|run|walk) *(to)?)',
         // directions
         NORTH: '((the)? *(8|n|north|top|u|up))',
-        NORTHEAST: '((the)? *(9|ne|north( \\-)?east|u( \\-)?r|up( \\-)?right))',
+        NORTHEAST: '((the)? *(9|ne|north( *|\\-)?east|u( *|\\-)?r|up( *|\\-)?right))',
         EAST: '((the)? *(6|r|right|e|east))',
-        SOUTHEAST: '((the)? *(3|se|south( \\-)?east|d( \\-)?r|down( \\-)?right))',
+        SOUTHEAST: '((the)? *(3|se|south( *|\\-)?east|d( *|\\-)?r|down( *|\\-)?right))',
         SOUTH: '((the)? *(2|bottom|d|down|s|south))',
-        SOUTHWEST: '((the)? *(1|sw|south( \\-)?west|d( \\-)?l|down( \\-)?left))',
+        SOUTHWEST: '((the)? *(1|sw|south( *|\\-)?west|d( *|\\-)?l|down( *|\\-)?left))',
         WEST: '((the)? *(4|w|west|l|left))',
-        NORTHWEST: '((the)? *(7|nw|north( \\-)?west|u( \\-)?l|up( \\-)?left))',
+        NORTHWEST: '((the)? *(7|nw|north( *|\\-)?west|u( *|\\-)?l|up( *|\\-)?left))',
         // nouns
         ORB: '((the)? *(item|orb|relic))',
     }
-    ALIASES.GO_NORTH = `^ *${ALIASES.GO}? ?${ALIASES.NORTH} ?.*$`
-    ALIASES.GO_NORTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHEAST} ?.*$`
-    ALIASES.GO_EAST = `^ *${ALIASES.GO}? ?${ALIASES.EAST} ?.*$`
-    ALIASES.GO_SOUTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHEAST} ?.*$`
-    ALIASES.GO_SOUTH = `^ *${ALIASES.GO}? ?${ALIASES.SOUTH} ?.*$`
-    ALIASES.GO_SOUTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHWEST} ?.*$`
-    ALIASES.GO_WEST = `^ *${ALIASES.GO}? ?${ALIASES.WEST} ?.*$`
-    ALIASES.GO_NORTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHWEST} ?.*$`
-    ALIASES.GET_ORB = `^ *${ALIASES.GET}? ?${ALIASES.ORB} ?.*$`
+    ALIASES.GO_NORTH = `^ *${ALIASES.GO}? ?${ALIASES.NORTH} *$`
+    ALIASES.GO_NORTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHEAST} *$`
+    ALIASES.GO_EAST = `^ *${ALIASES.GO}? ?${ALIASES.EAST} *$`
+    ALIASES.GO_SOUTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHEAST} *$`
+    ALIASES.GO_SOUTH = `^ *${ALIASES.GO}? ?${ALIASES.SOUTH} *$`
+    ALIASES.GO_SOUTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHWEST} *$`
+    ALIASES.GO_WEST = `^ *${ALIASES.GO}? ?${ALIASES.WEST} *$`
+    ALIASES.GO_NORTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHWEST} *$`
+    ALIASES.GET_ORB = `^ *${ALIASES.GET}? ?${ALIASES.ORB} *$`
 
     const PROMPTS = {
         castleEntrance: {
@@ -2845,6 +2843,11 @@
                         hint: 'go right',
                         prompt_pattern: ALIASES.GO_EAST,
                         commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'fromDrawbridgeToGlade',
                     },
                 ],
                 main: [

@@ -5211,6 +5211,15 @@
                             getMovement('basic', 'drawbridge', COST_UNKNOWN),
                         ],
                     },
+                    fromDrawbridgeToGlade: {
+                        outcome: {
+                            positionX: 3648,
+                            positionY: 128,
+                        },
+                        requirements: [
+                            getMovement('basic', 'drawbridge', COST_FREE),
+                        ],
+                    },
                     fromMainToGlade: {
                         outcome: {
                             positionX: 3648,
