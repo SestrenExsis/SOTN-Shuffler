@@ -1360,6 +1360,18 @@
                         },
                     ],
                     text: [
+                        '    From the ledge, a passageway leads to the left. Higher still, there is a',
+                        'large opening at the top. It looks like you can drop down from here.',
+                    ],
+                },
+                {
+                    displayType: 'OPTIONAL',
+                    requirements: [
+                        {
+                            section: 'main',
+                        },
+                    ],
+                    text: [
                         '    On the ground, passageways lead to the left and right. Up high, you can',
                         'make out a ledge on the left. Higher still, there is a large opening at the',
                         'top.',
@@ -2285,6 +2297,650 @@
         //     'triggerTeleporterToAbandonedMine',
     }
 
+    const ALIASES = {
+        // verbs
+        GET: '(break|check|get|grab|pick( |\\-)?up|shatter|smash|take)',
+        GO: '((exit|fly|go|head|leave|jump|move|run|walk) *(to)?)',
+        // directions
+        NORTH: '((the)? *(8|n|north|top|u|up))',
+        NORTHEAST: '((the)? *(9|ne|north( \\-)?east|u( \\-)?r|up( \\-)?right))',
+        EAST: '((the)? *(6|r|right|e|east))',
+        SOUTHEAST: '((the)? *(3|se|south( \\-)?east|d( \\-)?r|down( \\-)?right))',
+        SOUTH: '((the)? *(2|bottom|d|down|s|south))',
+        SOUTHWEST: '((the)? *(1|sw|south( \\-)?west|d( \\-)?l|down( \\-)?left))',
+        WEST: '((the)? *(4|w|west|l|left))',
+        NORTHWEST: '((the)? *(7|nw|north( \\-)?west|u( \\-)?l|up( \\-)?left))',
+        // nouns
+        ORB: '((the)? *(item|orb|relic))',
+    }
+    ALIASES.GO_NORTH = `^ *${ALIASES.GO}? ?${ALIASES.NORTH} ?.*$`
+    ALIASES.GO_NORTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHEAST} ?.*$`
+    ALIASES.GO_EAST = `^ *${ALIASES.GO}? ?${ALIASES.EAST} ?.*$`
+    ALIASES.GO_SOUTHEAST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHEAST} ?.*$`
+    ALIASES.GO_SOUTH = `^ *${ALIASES.GO}? ?${ALIASES.SOUTH} ?.*$`
+    ALIASES.GO_SOUTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.SOUTHWEST} ?.*$`
+    ALIASES.GO_WEST = `^ *${ALIASES.GO}? ?${ALIASES.WEST} ?.*$`
+    ALIASES.GO_NORTHWEST = `^ *${ALIASES.GO}? ?${ALIASES.NORTHWEST} ?.*$`
+    ALIASES.GET_ORB = `^ *${ALIASES.GET}? ?${ALIASES.ORB} ?.*$`
+
+    const PROMPTS = {
+        castleEntrance: {
+            afterDrawbridge: {
+                beneathTrapdoor: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'fromBeneathTrapdoorToMain',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'exitBottom',
+                    },
+                ],
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'toParapet',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toBeneathTrapdoor',
+                    },
+                    // Special prompts
+                    {
+                        hint: 'go to parapet',
+                        prompt_pattern: '^.*\\bparapet\\b.*$',
+                        commandName: 'toParapet',
+                    },
+                    {
+                        hint: 'go to trapdoor',
+                        prompt_pattern: '^.*\\btrap ?door\\b.*$',
+                        commandName: 'toBeneathTrapdoor',
+                    },
+                ],
+                parapet: [
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'fromParapetToMain',
+                    },
+                    {
+                        hint: 'get orb',
+                        prompt_pattern: ALIASES.GET_ORB,
+                        commandName: 'locationPowerOfWolf',
+                    },
+                ],
+            },
+            dropUnderPortcullis: {
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'toTop',
+                    },
+                ],
+                top: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitTop',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            zombieHallway: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            holyMailRoom: {
+                ledge: [
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toMain',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_SOUTHEAST,
+                        commandName: 'toMain',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'toMain',
+                    },
+                ],
+                main: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'toLedge',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_NORTHWEST,
+                        commandName: 'toLedge',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            atticStaircase: {
+                main: [
+                    {
+                        hint: 'go up left',
+                        prompt_pattern: ALIASES.GO_NORTHWEST,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftLower',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_SOUTHWEST,
+                        commandName: 'exitLeftLower',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        prompt_pattern: ALIASES.GO_SOUTHEAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            atticHallway: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            atticEntrance: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'exitBottom',
+                    },
+                ],
+            },
+            mermanRoom: {
+                secretPassage: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftLower',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'fromSecretPassageToMain',
+                    },
+                ],
+                main: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitTopWithGravityJump',
+                    },
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitTop',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRightUpper',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        hint: 'go down right',
+                        prompt_pattern: ALIASES.GO_SOUTHEAST,
+                        commandName: 'exitRightLower',
+                    },
+                    {
+                        hint: 'go down left',
+                        prompt_pattern: ALIASES.GO_SOUTHWEST,
+                        commandName: 'fromMainToSecretPassage',
+                    },
+                    // Special prompts
+                    {
+                        hint: 'open secret passage',
+                        prompt_pattern: '^.*\\b(open|secret|solve|transform|unlock)\\b.*$',
+                        commandName: 'openSecretPassage',
+                    },
+                ],
+            },
+            jewelSwordRoom: {
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            wargHallway: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            shortcutToUndergroundCaverns: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'toRightSide',
+                    },
+                ],
+                rightSide: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'toMain',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    // Special prompts
+                    {
+                        hint: 'use lever',
+                        prompt_pattern: '^.*\\b(barrier|lever|open|pressure|plate|shortcut|use)\\b.*$',
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            meetingRoomWithDeath: {
+                main: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitTop',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftLower',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go up left',
+                        prompt_pattern: ALIASES.GO_NORTHWEST,
+                        commandName: 'toUpperLeftLedge',
+                    },
+                ],
+                upperLeftLedge: [
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'exitTop',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            stairwellAfterDeath: {
+                main: [
+                    {
+                        hint: 'go up left',
+                        prompt_pattern: ALIASES.GO_NORTHWEST,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        hint: 'go down left',
+                        prompt_pattern: ALIASES.GO_SOUTHWEST,
+                        commandName: 'exitLeftLower',
+                    },
+                ],
+            },
+            gargoyleRoom: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toPit',
+                    },
+                ],
+                pit: [
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'exitBottom',
+                    },
+                    {
+                        hint: 'go up',
+                        prompt_pattern: ALIASES.GO_NORTH,
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            heartMaxUpRoom: {
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            cubeOfZoeRoom: {
+                main: [
+                    {
+                        hint: 'go up left',
+                        prompt_pattern: ALIASES.GO_NORTHWEST,
+                        commandName: 'exitLeftUpper',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeftMiddle',
+                    },
+                    {
+                        hint: 'go down left',
+                        prompt_pattern: ALIASES.GO_SOUTHWEST,
+                        commandName: 'exitLeftLower',
+                    },
+                    {
+                        hint: 'go up right',
+                        prompt_pattern: ALIASES.GO_NORTHEAST,
+                        commandName: 'toUpperRightLedge',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'toMiddleRightLedge',
+                    },
+                    {
+                        hint: 'go down right',
+                        prompt_pattern: ALIASES.GO_SOUTHEAST,
+                        commandName: 'exitRightLower',
+                    },
+                    {
+                        hint: 'get orb',
+                        prompt_pattern: ALIASES.GET_ORB,
+                        commandName: 'locationCubeOfZoe',
+                    },
+                ],
+                upperRightLedge: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRightUpper',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'toMain',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toMain',
+                    },
+                    // Special prompts
+                    {
+                        hint: 'open shortcut',
+                        prompt_pattern: '^.*\\b(barrier|open|pressure|plate|shortcut|use)\\b.*$',
+                        commandName: 'openShortcut',
+                    },
+                ],
+                middleRightLedge: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRightMiddle',
+                    },
+                    {
+                        hint: 'go down',
+                        prompt_pattern: ALIASES.GO_SOUTH,
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            shortcutToWarpRooms: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'toRightSide',
+                    },
+                    {
+                        hint: 'open shortcut',
+                        prompt_pattern: '^.*\\b(barrier|open|pressure|plate|shortcut|use)\\b.*$',
+                        commandName: 'openShortcut',
+                    },
+                ],
+                rightSide: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'toMain',
+                    },
+                ],
+            },
+            lifeMaxUpRoom: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                ],
+            },
+            forestCutscene: {
+                glade: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'fromGladeToDrawbridge',
+                    },
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'fromGladeToMain',
+                    },
+                ],
+                drawbridge: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'fromMainToGlade',
+                    },
+                ],
+            },
+            loadingRoomToMarbleGallery: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            loadingRoomToWarpRooms: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            loadingRoomToAlchemyLaboratory: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            loadingRoomToUndergroundCaverns: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            saveRoomA: {
+                main: [
+                    {
+                        hint: 'go left',
+                        prompt_pattern: ALIASES.GO_WEST,
+                        commandName: 'exitLeft',
+                    },
+                ],
+            },
+            saveRoomB: {
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+            saveRoomC: {
+                main: [
+                    {
+                        hint: 'go right',
+                        prompt_pattern: ALIASES.GO_EAST,
+                        commandName: 'exitRight',
+                    },
+                ],
+            },
+        },
+    }
+
     function getNewInstance(source) {
         const result = {
             logic: source.logic,
@@ -2392,12 +3048,13 @@
     }
 
     function processReply(instance, commands, reply) {
-        const replyStr = reply.toString()
+        const replyStr = reply.toString().toLowerCase()
         // console.log('Reply:', reply)
-        if (replyStr.toUpperCase() === 'STATE') {
+        // TODO(sestren): Add 'map' command
+        if (replyStr === 'state') {
             console.log('currentState:', instance.currentState)
         }
-        else if (replyStr.toUpperCase() === 'LOOK') {
+        else if (replyStr === 'look') {
             const stageTexts = ROOM_TEXTS[instance.currentState.stage] ?? {}
             const roomTexts = stageTexts[instance.currentState.room] ?? ROOM_TEXTS.DEFAULT_STAGE.DEFAULT_ROOM
             roomTexts.keys()
@@ -2415,7 +3072,18 @@
                 instance.memo.delete(memoId)
             })
         }
-        else if (replyStr.toUpperCase().startsWith('FIND')) {
+        else if (replyStr === 'hint') {
+            Object.entries(commands)
+            .forEach(([commandKey, commandInfo]) => {
+                if (commandInfo.validInd) {
+                    console.log(` ${commandKey} => ${commandInfo.command.commandName}`)
+                }
+                else {
+                    console.log(` --    ${commandInfo.command.commandName}`)
+                }
+            })
+        }
+        else if (replyStr.startsWith('find ')) {
             const goal = {}
             let searchTime = 60.0
             reply.split(' ').slice(1)
@@ -2443,7 +3111,7 @@
                 Object.assign(instance.currentState, nextState)
             }
         }
-        else if (replyStr.toUpperCase().startsWith('CHEAT')) {
+        else if (replyStr.startsWith('cheat ')) {
             const cheats = {}
             reply.split(' ').slice(1)
             .forEach((cheatPair) => {
@@ -2456,9 +3124,79 @@
             })
             Object.assign(instance.currentState, cheats)
         }
-        else if (common.isValidRequirement(instance.currentState, commands[reply].requirement)) {
+        else if (reply in commands) {
+            if (commands[reply].validInd) {
+                const prevState = structuredClone(instance.currentState)
+                common.updateStateWithOutcome(instance.currentState, commands[reply].command.outcome)
+                Object.entries(instance.currentState)
+                .filter(([stateKey, stateValue]) => {
+                    return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
+                })
+                .forEach(([stateKey, stateValue]) => {
+                    if (stateValue !== prevState[stateKey]) {
+                        console.log(` + ${stateKey} = ${stateValue}`)
+                    }
+                })
+            }
+            else {
+                console.log('INVALID COMMAND')
+            }
+        }
+        else {
+            let chosenCommand
+            if (reply in commands) {
+                chosenCommand = commands[reply].command
+            }
+            else if (
+                instance.currentState.stage in PROMPTS &&
+                instance.currentState.room in PROMPTS[instance.currentState.stage] &&
+                instance.currentState.section in PROMPTS[instance.currentState.stage][instance.currentState.room]
+            ) {
+                const matchingPrompt = PROMPTS[instance.currentState.stage][instance.currentState.room][instance.currentState.section]
+                .find((command) => {
+                    const re = new RegExp(command.prompt_pattern, 'i')
+                    // console.log(reply, command.prompt_pattern, re.test(reply))
+                    return re.test(reply)
+                })
+                // console.log('matchingPrompt:', matchingPrompt)
+                if (matchingPrompt !== undefined) {
+                    const validCommandInfo = Object.values(commands)
+                    .filter((commandInfo) => {
+                        return commandInfo.validInd
+                    })
+                    .find((commandInfo) => {
+                        return commandInfo.command.commandName === matchingPrompt.commandName
+                    })
+                    if (validCommandInfo !== undefined) {
+                        chosenCommand = validCommandInfo.command
+                    }
+                    else {
+                        console.log('INVALID COMMAND')
+                        return
+                    }
+                }
+                else {
+                    console.log('INVALID COMMAND')
+                    return
+                }
+            }
+            else {
+                console.log('INVALID COMMAND')
+                return
+            }
+            // console.log('chosenCommand:', chosenCommand)
             const prevState = structuredClone(instance.currentState)
-            common.updateStateWithOutcome(instance.currentState, commands[reply].outcome)
+            common.updateStateWithOutcome(instance.currentState, chosenCommand.outcome)
+            // Automatically choose the next command if that command is a teleport
+            const nextCommands = getCommands(instance)
+            if (
+                Object.keys(nextCommands).length == 1 &&
+                '#1' in nextCommands &&
+                nextCommands['#1'].validInd &&
+                Object.keys(nextCommands['#1'].command.requirement).length == 0
+            ) {
+                common.updateStateWithOutcome(instance.currentState, nextCommands['#1'].command.outcome)
+            }
             Object.entries(instance.currentState)
             .filter(([stateKey, stateValue]) => {
                 return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
@@ -2468,9 +3206,7 @@
                     console.log(` + ${stateKey} = ${stateValue}`)
                 }
             })
-        }
-        else {
-            console.log('INVALID COMMAND')
+            // console.log('3INVALID COMMAND')
         }
     }
 
@@ -2497,30 +3233,19 @@
             }
             return sortKey
         })
-        .forEach((command, index) => {
+        .forEach((command) => {
             if (!(commandMap.has(command.commandName))) {
                 const commandId = '1234567890abcdefghijklmnopqrstuvwxyz'.at(commandMap.size)
-                result[commandId] = command
+                result[`#${commandId}`] = {
+                    command: command,
+                    validInd: common.isValidRequirement(instance.currentState, command.requirement),
+                }
                 commandMap.set(command.commandName, [])
-                commandMap[command.commandName] = []
-                let commandDescription = command.commandName
-                if (common.isValidRequirement(instance.currentState, command.requirement)) {
-                    console.log(`- [${commandId}] ${commandDescription}`)
-                }
-                else {
-                    console.log(`- [.] ${commandDescription}`)
-                }
             }
             commandMap.get(command.commandName).push(command)
         })
         return result
     }
-
-    // function randomizeGear(seed) {
-    //     const rng = seedrandom(seed)
-    //     const result = {}
-    //     return result
-    // }
 
     const exports = {
         CUSTOM_TEXTS: CUSTOM_TEXTS,

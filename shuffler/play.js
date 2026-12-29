@@ -14,6 +14,15 @@ function run(instance) {
     const renderedState = interactivePlayer.getRenderedState(instance)
     console.log(renderedState.join('\n'))
     const commands = interactivePlayer.getCommands(instance)
+    // Object.entries(commands)
+    // .forEach(([commandKey, commandInfo]) => {
+    //     if (commandInfo.validInd) {
+    //         console.log(` ${commandKey} => ${commandInfo.command.commandName}`)
+    //     }
+    //     else {
+    //         console.log(` --    ${commandInfo.command.commandName}`)
+    //     }
+    // })
     rl.question('> ', (reply) => {
         interactivePlayer.processReply(instance, commands, reply)
         run(instance)
@@ -46,10 +55,18 @@ const argv = yargs(process.argv.slice(2))
             const debugFile = JSON.parse(fs.readFileSync(argv.debug, 'utf8'))
             console.log(debugFile.shortDescription)
             const instance = interactivePlayer.getNewInstance(debugFile)
-            let currentState = structuredClone(instance.currentState)
             argv.replies
             .forEach((reply) => {
                 const commands = interactivePlayer.getCommands(instance)
+                // Object.entries(commands)
+                // .forEach(([commandKey, commandInfo]) => {
+                //     if (commandInfo.validInd) {
+                //         console.log(` ${commandKey} => ${commandInfo.command.commandName}`)
+                //     }
+                //     else {
+                //         console.log(` --    ${commandInfo.command.commandName}`)
+                //     }
+                // })
                 interactivePlayer.processReply(instance, commands, reply)
             })
             run(instance)

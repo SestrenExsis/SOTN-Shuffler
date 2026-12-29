@@ -4311,7 +4311,7 @@
                             positionY: 0 - 56, // TODO(sestren): Add velocityY
                         },
                         requirements: [
-                            getMovement('jump', 'upperLedge', 0.7),
+                            getMovement('jump', 'top', 0.7),
                         ],
                     },
                     exitRight: {
@@ -4330,17 +4330,17 @@
                             // section: main,
                         },
                         requirements: [
-                            getMovement('fall', 'upperLedge', COST_UNKNOWN),
+                            getMovement('fall', 'top', COST_UNKNOWN),
                         ],
                     },
-                    toUpperLedge: {
+                    toTop: {
                         outcome: {
                             positionX: 128,
                             positionY: 32,
-                            // section: upperLedge,
+                            // section: top,
                         },
                         requirements: [
-                            getMovement('doubleJump', 'beneathTrapdoor', COST_UNKNOWN),
+                            getMovement('doubleJump', 'main', COST_UNKNOWN),
                         ],
                     },
                 },

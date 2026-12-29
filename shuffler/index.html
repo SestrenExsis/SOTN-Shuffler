@@ -378,8 +378,13 @@
             document.getElementById('terminalInput').focus()
             data.playerInstance = sotnShuffler.interactivePlayer.getNewInstance(debugInfo)
             const terminalOutput = sotnShuffler.interactivePlayer.getRenderedState(data.playerInstance)
-            document.getElementById('terminalOutput').innerHTML = terminalOutput.join('\n')
             const commands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
+            // Object.entries(commands)
+            // .forEach(([commandKey, commandInfo]) => {
+            //     const displayedKey = commandInfo.validInd ? commandKey : '.'
+            //     terminalOutput.push(`- [${displayedKey}] ${commandInfo.command.commandName}`)
+            // })
+            document.getElementById('terminalOutput').innerHTML = terminalOutput.join('\n')
             console.log(terminalOutput.join('\n'))
         }
 
@@ -431,7 +436,23 @@
 
         document.getElementById('terminalInput')
         .addEventListener('change', (e) => {
-            document.getElementById('terminalOutput').innerHTML = e.target.value
+            // ...
+            const reply = e.target.value
+            const prevCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
+            sotnShuffler.interactivePlayer.processReply(data.playerInstance, prevCommands, reply)
+            // ...
+            const terminalOutput = sotnShuffler.interactivePlayer.getRenderedState(data.playerInstance)
+            const currentCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
+            // Object.entries(currentCommands)
+            // .forEach(([commandKey, commandInfo]) => {
+            //     const displayedKey = commandInfo.validInd ? commandKey : '.'
+            //     terminalOutput.push(`- [${displayedKey}] ${commandInfo.command.commandName}`)
+            // })
+            // ...
+            document.getElementById('terminalOutput').innerHTML = terminalOutput.join('\n')
+            console.log(terminalOutput.join('\n'))
+            document.getElementById('terminalInput').value = ''
         })
+
     </script>
 </html>
