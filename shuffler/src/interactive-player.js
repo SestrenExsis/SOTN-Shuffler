@@ -14,6 +14,11 @@
     // 789
     // 4.6
     // 123
+    // Items
+    // - Compass (shows you which directions are viable to travel in)
+    // - Map (shows you the current stage you are on and what you've explored)
+    // - Karma Coin (can be flipped)
+    // - Parchment (shows you )
     // Easter eggs
     //   Castle Escape?
     //   abandonedMine
@@ -29,7 +34,6 @@
     //   - Telescope, Triple Fish?
     //   - Catch the mouse (save the animals?)
     //   - Watch the birds hatch (real time?)
-    //   Find and flip a karma coin?
 
     const CUSTOM_TEXTS = [
     // itemSpikeBreaker
@@ -188,7 +192,6 @@
                         '    You are on a ledge at the top of a tall room supported by a large, green',
                         'stone column running down the center. The carving of a giant snake\'s head can',
                         'be seen just above you. A red door leads to the right.',
-
                     ],
                 },
                 {
@@ -1354,12 +1357,13 @@
                     displayType: 'OPTIONAL',
                     requirements: [
                         {
-                            section: 'main',
+                            section: 'upperLeftLedge',
                         },
                     ],
                     text: [
-                        '    From the ledge, a passageway leads to the left. Higher still, there is a',
-                        'large opening at the top. It looks like you can drop down from here.',
+                        '    From the ledge, a passageway leads to the left. Above you, there is a large',
+                        'opening at the top. Below you, you make out passageways leading left and right.',
+                        'It looks like you can drop down from here.',
                     ],
                 },
                 {
@@ -1370,9 +1374,8 @@
                         },
                     ],
                     text: [
-                        '    On the ground, passageways lead to the left and right. Up high, you can',
-                        'make out a ledge on the left. Higher still, there is a large opening at the',
-                        'top.',
+                        '    Passageways lead to the left and right. Up high, you can make out a ledge on',
+                        'the left. Higher still, there is a large opening at the top.',
                     ],
                 },
             ],
@@ -2980,29 +2983,33 @@
     }
 
     function getRenderedState(instance, scale=2) {
+        const renderRoom = true
         const result = []
-        result.push('')
-        const roomInfo = instance.roomData[instance.currentState.stage][instance.currentState.room]
-        for (let row = 0; row < (scale * roomInfo.rows); row++) {
-            const cells = []
-            for (let column = 0; column < (scale * roomInfo.columns); column++) {
-                let cell = '.'
-                const left = (256 / scale) * column
-                const right = left + (256 / scale)
-                const top = (256 / scale) * row
-                const bottom = top + (256 / scale)
-                if (
-                    instance.currentState.positionX >= left &&
-                    instance.currentState.positionX < right &&
-                    instance.currentState.positionY >= top &&
-                    instance.currentState.positionY < bottom
-                ) {
-                    cell = '@'
+        if (renderRoom) {
+            result.push('')
+            const roomInfo = instance.roomData[instance.currentState.stage][instance.currentState.room]
+            for (let row = 0; row < (scale * roomInfo.rows); row++) {
+                const cells = []
+                for (let column = 0; column < (scale * roomInfo.columns); column++) {
+                    let cell = '.'
+                    const left = (256 / scale) * column
+                    const right = left + (256 / scale)
+                    const top = (256 / scale) * row
+                    const bottom = top + (256 / scale)
+                    if (
+                        instance.currentState.positionX >= left &&
+                        instance.currentState.positionX < right &&
+                        instance.currentState.positionY >= top &&
+                        instance.currentState.positionY < bottom
+                    ) {
+                        cell = '@'
+                    }
+                    cells.push(cell)
                 }
-                cells.push(cell)
+                result.push(cells.join(''))
             }
-            result.push(cells.join(''))
         }
+        result.push('')
         const stageTexts = ROOM_TEXTS[instance.currentState.stage] ?? {}
         const roomTexts = stageTexts[instance.currentState.room] ?? ROOM_TEXTS.DEFAULT_STAGE.DEFAULT_ROOM
         roomTexts.keys()

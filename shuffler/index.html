@@ -435,9 +435,12 @@
         })
 
         document.getElementById('terminalInput')
-        .addEventListener('change', (e) => {
+        .addEventListener('keyup', (keyup) => {
+            if (keyup.key !== 'Enter') {
+                return
+            }
             // ...
-            const reply = e.target.value
+            const reply = document.getElementById('terminalInput').value
             const prevCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
             sotnShuffler.interactivePlayer.processReply(data.playerInstance, prevCommands, reply)
             // ...
