@@ -13,7 +13,7 @@ const TYPOS = {
 function run(instance) {
     const renderedState = interactivePlayer.getRenderedState(instance)
     console.log(renderedState.join('\n'))
-    const commands = interactivePlayer.getCommands(instance)
+    // const commands = interactivePlayer.getCommands(instance)
     // Object.entries(commands)
     // .forEach(([commandKey, commandInfo]) => {
     //     if (commandInfo.validInd) {
@@ -24,7 +24,7 @@ function run(instance) {
     //     }
     // })
     rl.question('> ', (reply) => {
-        interactivePlayer.processReply(instance, commands, reply)
+        interactivePlayer.processReply(instance, reply)
         run(instance)
     })
 }
@@ -57,7 +57,7 @@ const argv = yargs(process.argv.slice(2))
             const instance = interactivePlayer.getNewInstance(debugFile)
             argv.replies
             .forEach((reply) => {
-                const commands = interactivePlayer.getCommands(instance)
+                // const commands = interactivePlayer.getCommands(instance)
                 // Object.entries(commands)
                 // .forEach(([commandKey, commandInfo]) => {
                 //     if (commandInfo.validInd) {
@@ -67,7 +67,7 @@ const argv = yargs(process.argv.slice(2))
                 //         console.log(` --    ${commandInfo.command.commandName}`)
                 //     }
                 // })
-                interactivePlayer.processReply(instance, commands, reply)
+                interactivePlayer.processReply(instance, reply)
             })
             run(instance)
         },

@@ -441,8 +441,8 @@
             }
             // ...
             const reply = document.getElementById('terminalInput').value
-            const prevCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
-            sotnShuffler.interactivePlayer.processReply(data.playerInstance, prevCommands, reply)
+            // const prevCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)
+            sotnShuffler.interactivePlayer.processReply(data.playerInstance, reply)
             // ...
             const terminalOutput = sotnShuffler.interactivePlayer.getRenderedState(data.playerInstance)
             const currentCommands = sotnShuffler.interactivePlayer.getCommands(data.playerInstance)

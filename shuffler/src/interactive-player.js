@@ -889,8 +889,8 @@
                     ],
                     text: [
                         '    You are in a tall, stone stairwell. In the upper part of the stairwell, a',
-                        'passageway leads to the left. In the lower part of the stairwell, passageways',
-                        'lead to the left and right.',
+                        'passageway leads up and to the left. In the lower part of the stairwell,',
+                        'passageways lead to the left and right.',
                     ],
                 },
             ],
@@ -2461,25 +2461,11 @@
                         commandName: 'exitLeftUpper',
                     },
                     {
-                        prompt_pattern: ALIASES.GO_NORTH,
-                        commandName: 'exitLeftUpper',
-                    },
-                    {
-                        hint: 'go left',
                         prompt_pattern: ALIASES.GO_WEST,
                         commandName: 'exitLeftLower',
                     },
                     {
-                        prompt_pattern: ALIASES.GO_SOUTHWEST,
-                        commandName: 'exitLeftLower',
-                    },
-                    {
-                        hint: 'go right',
                         prompt_pattern: ALIASES.GO_EAST,
-                        commandName: 'exitRight',
-                    },
-                    {
-                        prompt_pattern: ALIASES.GO_SOUTHEAST,
                         commandName: 'exitRight',
                     },
                 ],
@@ -2983,7 +2969,8 @@
     }
 
     function getRenderedState(instance, scale=2) {
-        const renderRoom = true
+        const renderRoom = false
+        const renderCompass = true
         const result = []
         if (renderRoom) {
             result.push('')
@@ -3054,12 +3041,80 @@
             const memoId = `CUSTOM_TEXTS.${textKey}`
             instance.memo.add(memoId)
         })
+        // Render compass
+        if (renderCompass) {
+            // 7 8 9
+            // 4 + 6
+            // 1 2 3
+            result.push('')
+            const compass = getCompass(instance)
+            const lines = []
+            lines.push([
+                compass['7'] ? '7' : '.',
+                compass['8'] ? '8' : '.',
+                compass['9'] ? '9' : '.',
+            ])
+            lines.push([
+                compass['4'] ? '4' : '.',
+                '+',
+                compass['6'] ? '6' : '.',
+            ])
+            lines.push([
+                compass['1'] ? '1' : '.',
+                compass['2'] ? '2' : '.',
+                compass['3'] ? '3' : '.',
+            ])
+            result.push(lines.at(0).join(' '))
+            result.push(lines.at(1).join(' '))
+            result.push(lines.at(2).join(' '))
+        }
         return result
     }
 
-    function processReply(instance, commands, reply) {
+    function getCompass(instance) {
+        const commands = getCommands(instance)
+        const result = {
+            '1': false,
+            '2': false,
+            '3': false,
+            '4': false,
+            // '5': false,
+            '6': false,
+            '7': false,
+            '8': false,
+            '9': false,
+        }
+        Object.keys(result)
+        .forEach((reply) => {
+            if (
+                instance.currentState.stage in PROMPTS &&
+                instance.currentState.room in PROMPTS[instance.currentState.stage] &&
+                instance.currentState.section in PROMPTS[instance.currentState.stage][instance.currentState.room]
+            ) {
+                const matchingPrompt = PROMPTS[instance.currentState.stage][instance.currentState.room][instance.currentState.section]
+                .find((command) => {
+                    const re = new RegExp(command.prompt_pattern, 'i')
+                    return re.test(reply)
+                })
+                if (matchingPrompt !== undefined) {
+                    const validCommandInfo = Object.values(commands)
+                    .filter((commandInfo) => {
+                        return commandInfo.validInd
+                    })
+                    .find((commandInfo) => {
+                        return commandInfo.command.commandName === matchingPrompt.commandName
+                    })
+                    if (validCommandInfo !== undefined) {
+                        result[reply] = true
+                    }
+                }
+            }
+        })
+        return result
+    }
+
+    function processReply(instance, reply) {
         const replyStr = reply.toString().toLowerCase()
-        // console.log('Reply:', reply)
         // TODO(sestren): Add 'map' command
         if (replyStr === 'state') {
             console.log('currentState:', instance.currentState)
@@ -3083,7 +3138,7 @@
             })
         }
         else if (replyStr === 'hint') {
-            Object.entries(commands)
+            Object.entries(getCommands(instance))
             .forEach(([commandKey, commandInfo]) => {
                 if (commandInfo.validInd) {
                     console.log(` ${commandKey} => ${commandInfo.command.commandName}`)
@@ -3134,51 +3189,56 @@
             })
             Object.assign(instance.currentState, cheats)
         }
-        else if (reply in commands) {
-            if (commands[reply].validInd) {
-                const prevState = structuredClone(instance.currentState)
-                common.updateStateWithOutcome(instance.currentState, commands[reply].command.outcome)
-                Object.entries(instance.currentState)
-                .filter(([stateKey, stateValue]) => {
-                    return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
-                })
-                .forEach(([stateKey, stateValue]) => {
-                    if (stateValue !== prevState[stateKey]) {
-                        console.log(` + ${stateKey} = ${stateValue}`)
-                    }
-                })
+        else {
+            const commands = getCommands(instance)
+            if (reply in commands) {
+                if (commands[reply].validInd) {
+                    const prevState = structuredClone(instance.currentState)
+                    common.updateStateWithOutcome(instance.currentState, commands[reply].command.outcome)
+                    Object.entries(instance.currentState)
+                    .filter(([stateKey, stateValue]) => {
+                        return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
+                    })
+                    .forEach(([stateKey, stateValue]) => {
+                        if (stateValue !== prevState[stateKey]) {
+                            console.log(` + ${stateKey} = ${stateValue}`)
+                        }
+                    })
+                }
+                else {
+                    console.log('INVALID COMMAND')
+                }
             }
             else {
-                console.log('INVALID COMMAND')
-            }
-        }
-        else {
-            let chosenCommand
-            if (reply in commands) {
-                chosenCommand = commands[reply].command
-            }
-            else if (
-                instance.currentState.stage in PROMPTS &&
-                instance.currentState.room in PROMPTS[instance.currentState.stage] &&
-                instance.currentState.section in PROMPTS[instance.currentState.stage][instance.currentState.room]
-            ) {
-                const matchingPrompt = PROMPTS[instance.currentState.stage][instance.currentState.room][instance.currentState.section]
-                .find((command) => {
-                    const re = new RegExp(command.prompt_pattern, 'i')
-                    // console.log(reply, command.prompt_pattern, re.test(reply))
-                    return re.test(reply)
-                })
-                // console.log('matchingPrompt:', matchingPrompt)
-                if (matchingPrompt !== undefined) {
-                    const validCommandInfo = Object.values(commands)
-                    .filter((commandInfo) => {
-                        return commandInfo.validInd
+                let chosenCommand
+                if (reply in commands) {
+                    chosenCommand = commands[reply].command
+                }
+                else if (
+                    instance.currentState.stage in PROMPTS &&
+                    instance.currentState.room in PROMPTS[instance.currentState.stage] &&
+                    instance.currentState.section in PROMPTS[instance.currentState.stage][instance.currentState.room]
+                ) {
+                    const matchingPrompt = PROMPTS[instance.currentState.stage][instance.currentState.room][instance.currentState.section]
+                    .find((command) => {
+                        const re = new RegExp(command.prompt_pattern, 'i')
+                        return re.test(reply)
                     })
-                    .find((commandInfo) => {
-                        return commandInfo.command.commandName === matchingPrompt.commandName
-                    })
-                    if (validCommandInfo !== undefined) {
-                        chosenCommand = validCommandInfo.command
+                    if (matchingPrompt !== undefined) {
+                        const validCommandInfo = Object.values(commands)
+                        .filter((commandInfo) => {
+                            return commandInfo.validInd
+                        })
+                        .find((commandInfo) => {
+                            return commandInfo.command.commandName === matchingPrompt.commandName
+                        })
+                        if (validCommandInfo !== undefined) {
+                            chosenCommand = validCommandInfo.command
+                        }
+                        else {
+                            console.log('INVALID COMMAND')
+                            return
+                        }
                     }
                     else {
                         console.log('INVALID COMMAND')
@@ -3189,34 +3249,29 @@
                     console.log('INVALID COMMAND')
                     return
                 }
-            }
-            else {
-                console.log('INVALID COMMAND')
-                return
-            }
-            // console.log('chosenCommand:', chosenCommand)
-            const prevState = structuredClone(instance.currentState)
-            common.updateStateWithOutcome(instance.currentState, chosenCommand.outcome)
-            // Automatically choose the next command if that command is a teleport
-            const nextCommands = getCommands(instance)
-            if (
-                Object.keys(nextCommands).length == 1 &&
-                '#1' in nextCommands &&
-                nextCommands['#1'].validInd &&
-                Object.keys(nextCommands['#1'].command.requirement).length == 0
-            ) {
-                common.updateStateWithOutcome(instance.currentState, nextCommands['#1'].command.outcome)
-            }
-            Object.entries(instance.currentState)
-            .filter(([stateKey, stateValue]) => {
-                return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
-            })
-            .forEach(([stateKey, stateValue]) => {
-                if (stateValue !== prevState[stateKey]) {
-                    console.log(` + ${stateKey} = ${stateValue}`)
+                // console.log('chosenCommand:', chosenCommand)
+                const prevState = structuredClone(instance.currentState)
+                common.updateStateWithOutcome(instance.currentState, chosenCommand.outcome)
+                // Automatically choose the next command if that command is a teleport
+                const nextCommands = getCommands(instance)
+                if (
+                    Object.keys(nextCommands).length == 1 &&
+                    '#1' in nextCommands &&
+                    nextCommands['#1'].validInd &&
+                    Object.keys(nextCommands['#1'].command.requirement).length == 0
+                ) {
+                    common.updateStateWithOutcome(instance.currentState, nextCommands['#1'].command.outcome)
                 }
-            })
-            // console.log('3INVALID COMMAND')
+                Object.entries(instance.currentState)
+                .filter(([stateKey, stateValue]) => {
+                    return !(['stage', 'room', 'positionX', 'positionY'].includes(stateKey))
+                })
+                .forEach(([stateKey, stateValue]) => {
+                    if (stateValue !== prevState[stateKey]) {
+                        console.log(` + ${stateKey} = ${stateValue}`)
+                    }
+                })
+            }
         }
     }
 
